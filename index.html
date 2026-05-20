@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureCloud — Maxfiy Ma'lumotlar Himoyasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root {
+  --font: 'Sora', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
+  --sw: 252px; --th: 62px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg: #080d1a; --bg2: #0b1120; --sf: #0f1a2e; --sf2: #162035; --sf3: #1c2840;
+  --bd: rgba(255,255,255,0.06); --bd2: rgba(255,255,255,0.11);
+  --tx: #eef2ff; --tx2: #8b9cc8; --tx3: #4d5e82; --txi: #080d1a;
+  --ac: #4f8ef7; --ac2: #7c6ff5; --ac3: #22c5e8;
+  --acg: rgba(79,142,247,0.18); --acg2: rgba(124,111,245,0.15);
+  --gr: #0fba81; --am: #f5a623; --rs: #f44b6e; --pu: #b06ef5; --cy: #22c5e8;
+  --card: #0f1a2e; --inp: #162035; --modal: #0f1a2e;
+  --sh-sm: 0 1px 4px rgba(0,0,0,.5); --sh-md: 0 4px 28px rgba(0,0,0,.6); --sh-lg: 0 20px 80px rgba(0,0,0,.7);
+  --glow: 0 0 40px rgba(79,142,247,.18); --glow2: 0 0 24px rgba(79,142,247,.25);
+  --sb: #1c2840; --tb: rgba(8,13,26,0.88);
+  --sk: linear-gradient(90deg, #162035 0%, #1c2840 50%, #162035 100%);
+}
+[data-theme="light"] {
+  --bg: #f5f7ff; --bg2: #eef1fb; --sf: #ffffff; --sf2: #f2f5ff; --sf3: #eaedfa;
+  --bd: rgba(0,0,0,.07); --bd2: rgba(0,0,0,.12);
+  --tx: #0d1336; --tx2: #4a5578; --tx3: #9ba5c2; --txi: #ffffff;
+  --ac: #2563eb; --ac2: #5b4be8; --ac3: #0891c4;
+  --acg: rgba(37,99,235,.12); --acg2: rgba(91,75,232,.1);
+  --gr: #059669; --am: #d97706; --rs: #e0184a; --pu: #7c22d1; --cy: #0888b3;
+  --card: #ffffff; --inp: #f2f5ff; --modal: #ffffff;
+  --sh-sm: 0 1px 4px rgba(0,0,0,.08); --sh-md: 0 4px 28px rgba(0,0,0,.1); --sh-lg: 0 20px 80px rgba(0,0,0,.15);
+  --glow: 0 0 32px rgba(37,99,235,.08); --glow2: 0 0 20px rgba(37,99,235,.14);
+  --sb: #e2e8f0; --tb: rgba(245,247,255,.92);
+  --sk: linear-gradient(90deg, #f0f4ff 0%, #e2e8f0 50%, #f0f4ff 100%);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font);cursor:pointer;border:none;outline:none}
+input,textarea,select{font-family:var(--font);outline:none}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--sb);border-radius:10px}
+
+/* AUTH */
+#authWrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79,142,247,.18) 0%, transparent 70%),
+             radial-gradient(ellipse 60% 40% at 90% 110%, rgba(124,111,245,.12) 0%, transparent 60%), var(--bg);}
+.auth-card{background:var(--sf);border:1px solid var(--bd2);border-radius:var(--r-xl);padding:44px 40px;width:100%;max-width:420px;box-shadow:var(--sh-lg)}
+.auth-logo{display:flex;align-items:center;gap:12px;margin-bottom:36px;justify-content:center}
+.auth-logo-icon{width:46px;height:46px;background:linear-gradient(135deg,var(--ac),var(--ac2));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;box-shadow:var(--glow2)}
+.auth-logo-text{font-size:1.45rem;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.auth-title{font-size:1.55rem;font-weight:700;margin-bottom:6px;letter-spacing:-.3px}
+.auth-sub{color:var(--tx2);font-size:.88rem;margin-bottom:32px}
+.auth-tabs{display:flex;background:var(--sf2);border-radius:var(--r-md);padding:4px;margin-bottom:28px}
+.auth-tab{flex:1;padding:9px;border-radius:10px;font-size:.86rem;font-weight:600;text-align:center;cursor:pointer;color:var(--tx2);transition:all .2s var(--ease)}
+.auth-tab.active{background:var(--sf);color:var(--tx);box-shadow:var(--sh-sm)}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:.8rem;font-weight:600;color:var(--tx2);margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px}
+.form-control{width:100%;padding:11px 14px;background:var(--inp);border:1px solid var(--bd2);border-radius:var(--r-sm);color:var(--tx);font-size:.92rem;transition:border .2s,box-shadow .2s}
+.form-control:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acg)}
+.form-control::placeholder{color:var(--tx3)}
+.input-wrap{position:relative}
+.input-wrap .form-control{padding-right:42px}
+.input-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--tx3);cursor:pointer;font-size:1rem;transition:color .2s}
+.input-toggle:hover{color:var(--tx)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:var(--r-sm);font-size:.87rem;font-weight:600;transition:all .2s var(--ease);white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 4px 14px rgba(79,142,247,.35)}
+.btn-primary:hover{opacity:.9;box-shadow:0 6px 20px rgba(79,142,247,.5);transform:translateY(-1px)}
+.btn-secondary{background:var(--sf2);border:1px solid var(--bd2);color:var(--tx)}
+.btn-secondary:hover{border-color:var(--ac);background:var(--acg)}
+.btn-ghost{background:transparent;color:var(--tx2)}
+.btn-ghost:hover{background:var(--sf2);color:var(--tx)}
+.btn-danger{background:rgba(244,75,110,.12);border:1px solid rgba(244,75,110,.25);color:var(--rs)}
+.btn-danger:hover{background:rgba(244,75,110,.2)}
+.btn-icon{padding:8px;border-radius:var(--r-sm)}
+.btn-sm{padding:7px 13px;font-size:.82rem}
+.btn-full{width:100%;justify-content:center}
+
+/* MAIN LAYOUT */
+#mainWrap{display:flex;min-height:100vh;display:none}
+.sidebar{width:var(--sw);background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:transform .3s var(--ease)}
+.sidebar-brand{padding:20px 20px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+.brand-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--ac),var(--ac2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;flex-shrink:0;box-shadow:var(--glow2)}
+.brand-name{font-size:1.05rem;font-weight:800;letter-spacing:-.3px;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand-ver{font-size:.65rem;color:var(--tx3);margin-top:1px}
+.sidebar-nav{flex:1;padding:12px 10px;overflow-y:auto}
+.nav-section{margin-bottom:20px}
+.nav-section-title{font-size:.68rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;padding:0 8px;margin-bottom:6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r-sm);cursor:pointer;color:var(--tx2);font-size:.86rem;font-weight:500;transition:all .18s var(--ease);margin-bottom:2px;position:relative}
+.nav-item:hover{background:var(--sf2);color:var(--tx)}
+.nav-item.active{background:var(--acg);color:var(--ac);font-weight:600}
+.nav-item.active::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:3px;background:var(--ac);border-radius:0 3px 3px 0}
+.nav-item i{font-size:1.05rem;width:20px;text-align:center}
+.nav-badge{margin-left:auto;background:var(--ac);color:#fff;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px}
+.nav-badge.warn{background:var(--am)}
+.sidebar-footer{padding:12px 10px;border-top:1px solid var(--bd)}
+.user-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:var(--sf2);cursor:pointer;transition:background .18s}
+.user-card:hover{background:var(--sf3)}
+.avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff;flex-shrink:0}
+.user-info{flex:1;min-width:0}
+.user-name{font-size:.83rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-email{font-size:.7rem;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* TOPBAR */
+.topbar{position:fixed;top:0;left:var(--sw);right:0;height:var(--th);background:var(--tb);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;padding:0 24px;z-index:90;transition:left .3s}
+.topbar-title{font-size:1rem;font-weight:700;letter-spacing:-.2px;flex:1}
+.search-wrap{flex:1;max-width:380px;position:relative}
+.search-wrap input{width:100%;padding:8px 14px 8px 38px;background:var(--sf2);border:1px solid var(--bd2);border-radius:var(--r-lg);font-size:.86rem;color:var(--tx);transition:all .2s}
+.search-wrap input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acg);background:var(--sf)}
+.search-wrap .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--tx3);font-size:.9rem}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+.theme-btn{width:34px;height:34px;border-radius:var(--r-sm);background:var(--sf2);border:1px solid var(--bd2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--tx2);font-size:1rem;transition:all .2s}
+.theme-btn:hover{border-color:var(--ac);color:var(--ac)}
+
+/* CONTENT */
+.main-content{margin-left:var(--sw);padding-top:var(--th);min-height:100vh;flex:1}
+.page{display:none;padding:28px 28px 80px;max-width:1200px}
+.page.active{display:block}
+
+/* PAGE HEADERS */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;gap:16px;flex-wrap:wrap}
+.page-header-left .page-title{font-size:1.6rem;font-weight:800;letter-spacing:-.5px;margin-bottom:4px}
+.page-header-left .page-sub{color:var(--tx2);font-size:.88rem}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);padding:22px 24px;transition:border .2s,box-shadow .2s}
+.card:hover{border-color:var(--bd2);box-shadow:var(--sh-sm)}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px}
+.stat-card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);padding:18px 20px;position:relative;overflow:hidden;transition:all .2s var(--ease)}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:var(--bd2)}
+.stat-card::before{content:'';position:absolute;top:-30px;right:-30px;width:90px;height:90px;border-radius:50%;opacity:.08}
+.stat-card.blue::before{background:var(--ac)}
+.stat-card.purple::before{background:var(--ac2)}
+.stat-card.green::before{background:var(--gr)}
+.stat-card.amber::before{background:var(--am)}
+.stat-card.rose::before{background:var(--rs)}
+.stat-card.cyan::before{background:var(--cy)}
+.stat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:14px}
+.stat-icon.blue{background:rgba(79,142,247,.12);color:var(--ac)}
+.stat-icon.purple{background:rgba(124,111,245,.12);color:var(--ac2)}
+.stat-icon.green{background:rgba(15,186,129,.12);color:var(--gr)}
+.stat-icon.amber{background:rgba(245,166,35,.12);color:var(--am)}
+.stat-icon.rose{background:rgba(244,75,110,.12);color:var(--rs)}
+.stat-icon.cyan{background:rgba(34,197,232,.12);color:var(--cy)}
+.stat-num{font-size:1.9rem;font-weight:800;letter-spacing:-.5px;line-height:1}
+.stat-label{font-size:.75rem;color:var(--tx3);margin-top:4px;font-weight:500}
+
+/* SECURITY HEALTH */
+.health-bar{height:6px;background:var(--sf2);border-radius:3px;overflow:hidden;margin-top:8px}
+.health-fill{height:100%;border-radius:3px;transition:width .6s var(--ease)}
+.health-fill.strong{background:var(--gr)}
+.health-fill.medium{background:var(--am)}
+.health-fill.weak{background:var(--rs)}
+
+/* SECRET ROWS */
+.secrets-table{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);overflow:hidden}
+.table-header{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--bd);gap:12px}
+.table-header h3{font-size:.95rem;font-weight:700;flex:1}
+.secret-row{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--bd);transition:background .15s;cursor:default}
+.secret-row:last-child{border-bottom:none}
+.secret-row:hover{background:var(--sf2)}
+.secret-row:hover .secret-actions{opacity:1}
+.sicon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.sinfo{flex:1;min-width:0}
+.stitle{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smeta{font-size:.74rem;color:var(--tx3);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.secret-actions{display:flex;gap:3px;opacity:0;transition:opacity .15s;flex-shrink:0}
+.strength-bar-sm{width:40px;height:4px;background:var(--sf2);border-radius:2px;overflow:hidden}
+.strength-fill-sm{height:100%;border-radius:2px}
+.strength-fill-sm.s-weak{background:var(--rs)}
+.strength-fill-sm.s-medium{background:var(--am)}
+.strength-fill-sm.s-strong{background:var(--gr)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:.7rem;font-weight:600}
+.badge-pwd{background:rgba(79,142,247,.1);color:var(--ac);border:1px solid rgba(79,142,247,.2)}
+.badge-api{background:rgba(124,111,245,.1);color:var(--ac2);border:1px solid rgba(124,111,245,.2)}
+.badge-db{background:rgba(15,186,129,.1);color:var(--gr);border:1px solid rgba(15,186,129,.2)}
+.badge-note{background:rgba(245,166,35,.1);color:var(--am);border:1px solid rgba(245,166,35,.2)}
+.badge-other{background:var(--sf2);color:var(--tx2);border:1px solid var(--bd2)}
+.badge-green{background:rgba(15,186,129,.1);color:var(--gr);border:1px solid rgba(15,186,129,.2)}
+.badge-red{background:rgba(244,75,110,.1);color:var(--rs);border:1px solid rgba(244,75,110,.2)}
+
+/* FILTERS */
+.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.filter-chip{padding:6px 14px;border-radius:20px;font-size:.78rem;font-weight:600;cursor:pointer;border:1px solid var(--bd2);color:var(--tx2);background:var(--sf);transition:all .18s}
+.filter-chip.active,.filter-chip:hover{border-color:var(--ac);background:var(--acg);color:var(--ac)}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--modal);border:1px solid var(--bd2);border-radius:var(--r-xl);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:var(--sh-lg);animation:modalIn .25s var(--ease)}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(10px)}}
+.modal-lg{max-width:680px}
+.modal-sm{max-width:420px}
+.modal-header{display:flex;align-items:center;padding:22px 24px 16px;border-bottom:1px solid var(--bd)}
+.modal-title{font-size:1.05rem;font-weight:700;flex:1;display:flex;align-items:center;gap:8px}
+.modal-close{width:30px;height:30px;border-radius:var(--r-sm);background:var(--sf2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--tx2);transition:all .18s}
+.modal-close:hover{background:var(--sf3);color:var(--rs)}
+.modal-body{padding:22px 24px}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;padding:16px 24px;border-top:1px solid var(--bd)}
+
+/* FORM COMPONENTS */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-hint{font-size:.74rem;color:var(--tx3);margin-top:5px}
+.type-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:4px}
+.type-btn{padding:10px 6px;border-radius:var(--r-sm);border:1px solid var(--bd2);background:var(--sf2);text-align:center;cursor:pointer;transition:all .18s;font-size:.73rem;color:var(--tx2);font-weight:600}
+.type-btn .type-icon{font-size:1.2rem;display:block;margin-bottom:4px}
+.type-btn.active,.type-btn:hover{border-color:var(--ac);background:var(--acg);color:var(--ac)}
+.strength-meter{margin-top:10px}
+.strength-bar-full{height:5px;background:var(--sf2);border-radius:3px;overflow:hidden}
+.strength-fill-full{height:100%;border-radius:3px;transition:width .4s var(--ease),background .4s}
+.strength-label{font-size:.72rem;margin-top:4px;font-weight:600}
+
+/* PASSWORD GENERATOR */
+.gen-result{display:flex;align-items:center;gap:8px;background:var(--sf2);border:1px solid var(--bd2);border-radius:var(--r-sm);padding:10px 14px;margin-top:8px}
+.gen-pwd{flex:1;font-family:var(--mono);font-size:.88rem;color:var(--ac);word-break:break-all}
+.len-slider{width:100%;accent-color:var(--ac)}
+
+/* FILES PAGE */
+.drop-zone{border:2px dashed var(--bd2);border-radius:var(--r-lg);padding:48px 24px;text-align:center;cursor:pointer;transition:all .2s var(--ease)}
+.drop-zone:hover,.drop-zone.drag{border-color:var(--ac);background:var(--acg)}
+.drop-icon{font-size:2.5rem;color:var(--tx3);display:block;margin-bottom:12px}
+.file-preview-box{background:var(--sf2);border:1px solid var(--bd2);border-radius:var(--r-sm);padding:12px 16px;display:flex;align-items:center;gap:10px;margin-top:12px}
+
+/* AUDIT */
+.audit-row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:var(--r-sm);margin-bottom:5px;transition:background .15s}
+.audit-row:hover{background:var(--sf2)}
+.audit-row.fail{background:rgba(244,75,110,.04)}
+.audit-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:60px 24px;color:var(--tx3)}
+.empty-icon{font-size:2.8rem;margin-bottom:14px;display:block}
+.empty-title{font-size:1rem;font-weight:600;color:var(--tx2);margin-bottom:6px}
+.empty-sub{font-size:.84rem;margin-bottom:20px}
+
+/* TOAST */
+#toastBox{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--r-md);font-size:.85rem;font-weight:600;box-shadow:var(--sh-lg);animation:toastIn .3s var(--ease);min-width:260px;max-width:340px}
+@keyframes toastIn{from{opacity:0;transform:translateX(30px)}}
+.toast.success{background:#0f2a1e;border:1px solid rgba(15,186,129,.3);color:#0fba81}
+.toast.error{background:#2a0f16;border:1px solid rgba(244,75,110,.3);color:#f44b6e}
+.toast.info{background:#0f1e2a;border:1px solid rgba(79,142,247,.3);color:#4f8ef7}
+.toast.warn{background:#2a200f;border:1px solid rgba(245,166,35,.3);color:#f5a623}
+[data-theme="light"] .toast.success{background:#edfff7;color:#059669}
+[data-theme="light"] .toast.error{background:#fff0f3;color:#e0184a}
+[data-theme="light"] .toast.info{background:#eff6ff;color:#2563eb}
+[data-theme="light"] .toast.warn{background:#fffbeb;color:#d97706}
+
+/* VALUE DISPLAY */
+.value-box{background:var(--sf2);border:1px solid var(--bd2);border-radius:var(--r-sm);padding:12px 14px;font-family:var(--mono);font-size:.85rem;word-break:break-all;position:relative}
+.value-copy-btn{position:absolute;top:8px;right:8px}
+.value-cipher{font-family:var(--mono);font-size:.7rem;color:var(--tx3);background:var(--sf2);border:1px solid var(--bd);border-radius:var(--r-sm);padding:10px 12px;word-break:break-all;max-height:160px;overflow-y:auto}
+
+/* CRYPTO INFO BOX */
+.crypto-info{background:linear-gradient(135deg,rgba(79,142,247,.06),rgba(124,111,245,.06));border:1px solid rgba(79,142,247,.15);border-radius:var(--r-md);padding:14px 16px;margin-bottom:16px}
+.crypto-info h4{font-size:.8rem;font-weight:700;color:var(--ac);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.crypto-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:.78rem}
+.crypto-row:last-child{margin-bottom:0}
+.crypto-key{color:var(--tx3);font-weight:500}
+.crypto-val{font-family:var(--mono);color:var(--ac3)}
+
+/* PROGRESS */
+.progress-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;display:none;align-items:center;justify-content:center}
+.progress-overlay.show{display:flex}
+.progress-box{background:var(--modal);border:1px solid var(--bd2);border-radius:var(--r-xl);padding:32px 40px;text-align:center;min-width:240px}
+.spinner{width:44px;height:44px;border:3px solid var(--bd2);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SECURITY SCORE CIRCLE */
+.score-circle{position:relative;width:90px;height:90px}
+.score-circle svg{transform:rotate(-90deg)}
+.score-circle .score-bg{fill:none;stroke:var(--sf2);stroke-width:8}
+.score-circle .score-fill{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
+.score-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-size:1.4rem;font-weight:800;letter-spacing:-.5px}
+.score-sub{font-size:.6rem;color:var(--tx3);font-weight:600;text-transform:uppercase}
+
+/* PAGINATION */
+.pagination{display:flex;align-items:center;gap:4px;margin-top:16px;justify-content:center}
+.pg-btn{width:32px;height:32px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;cursor:pointer;border:1px solid var(--bd2);background:var(--sf);color:var(--tx2);transition:all .15s}
+.pg-btn.active,.pg-btn:hover{border-color:var(--ac);background:var(--acg);color:var(--ac)}
+.pg-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* PROFILE PAGE */
+.profile-header{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+.profile-avatar-lg{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:#fff;flex-shrink:0}
+.color-pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.color-dot{width:28px;height:28px;border-radius:50%;cursor:pointer;transition:transform .18s,box-shadow .18s;border:2px solid transparent}
+.color-dot.active,.color-dot:hover{transform:scale(1.2);box-shadow:0 0 0 3px var(--bd2)}
+
+/* TABS inside pages */
+.tab-bar{display:flex;background:var(--sf2);border-radius:var(--r-md);padding:4px;margin-bottom:20px;width:fit-content}
+.tab-item{padding:7px 18px;border-radius:10px;font-size:.83rem;font-weight:600;cursor:pointer;color:var(--tx2);transition:all .18s}
+.tab-item.active{background:var(--sf);color:var(--tx);box-shadow:var(--sh-sm)}
+
+/* MOBILE MENU */
+.menu-btn{display:none;width:36px;height:36px;border-radius:var(--r-sm);background:var(--sf2);border:1px solid var(--bd2);align-items:center;justify-content:center;cursor:pointer;color:var(--tx2);font-size:1.1rem;margin-right:4px}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay.show{display:block}
+  .topbar,.main-content{left:0;margin-left:0}
+  .menu-btn{display:flex}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .type-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+  .page{padding:16px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .auth-card{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+<div id="toastBox"></div>
+
+<!-- PROGRESS -->
+<div class="progress-overlay" id="progressOverlay">
+  <div class="progress-box">
+    <div class="spinner"></div>
+    <div style="font-weight:600;font-size:.9rem" id="progressText">Shifrlash jarayoni...</div>
+    <div style="font-size:.78rem;color:var(--tx3);margin-top:4px">AES-256-CBC • PBKDF2-SHA256</div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ═══════════ AUTH ═══════════ -->
+<div id="authWrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🔐</div>
+      <div>
+        <div class="auth-logo-text">SecureCloud</div>
+        <div style="font-size:.68rem;color:var(--tx3);text-align:center">v9.0 • BMI Loyihasi</div>
+      </div>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Kirish</div>
+      <div class="auth-tab" id="tabReg" onclick="switchAuthTab('reg')">Ro'yxatdan o'tish</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-control" id="lEmail" type="email" placeholder="email@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Parol</label>
+        <div class="input-wrap">
+          <input class="form-control" id="lPwd" type="password" placeholder="••••••••">
+          <span class="input-toggle" onclick="toggle('lPwd',this)"><i class="bi bi-eye"></i></span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-top:8px" onclick="doLogin()">
+        <i class="bi bi-box-arrow-in-right"></i> Tizimga kirish
+      </button>
+      <div style="margin-top:16px;text-align:center;font-size:.78rem;color:var(--tx3)">Demo: test@test.com / 123456</div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="regForm" style="display:none">
+      <div class="form-group">
+        <label class="form-label">To'liq ism</label>
+        <input class="form-control" id="rName" type="text" placeholder="Ism Familiya">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-control" id="rEmail" type="email" placeholder="email@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Parol</label>
+        <div class="input-wrap">
+          <input class="form-control" id="rPwd" type="password" placeholder="Kamida 6 belgi">
+          <span class="input-toggle" onclick="toggle('rPwd',this)"><i class="bi bi-eye"></i></span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-top:8px" onclick="doRegister()">
+        <i class="bi bi-person-plus"></i> Ro'yxatdan o'tish
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN APP ═══════════ -->
+<div id="mainWrap">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🔐</div>
+      <div>
+        <div class="brand-name">SecureCloud</div>
+        <div class="brand-ver">AES-256-CBC • JWT</div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Bosh sahifa</div>
+        <div class="nav-item active" onclick="showPage('db')" id="nav-db">
+          <i class="bi bi-grid-1x2"></i> Dashboard
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Maxfiy Ma'lumotlar</div>
+        <div class="nav-item" onclick="showPage('sc')" id="nav-sc">
+          <i class="bi bi-shield-lock"></i> Barcha Sirlar
+          <span class="nav-badge" id="navBadgeTotal">0</span>
+        </div>
+        <div class="nav-item" onclick="filterAndShow('password')" id="nav-pw">
+          <i class="bi bi-key"></i> Parollar
+        </div>
+        <div class="nav-item" onclick="filterAndShow('api_key')" id="nav-ak">
+          <i class="bi bi-code-slash"></i> API Kalitlar
+        </div>
+        <div class="nav-item" onclick="filterAndShow('database')" id="nav-db2">
+          <i class="bi bi-database"></i> Bazalar
+        </div>
+        <div class="nav-item" onclick="filterAndShow('note')" id="nav-nt">
+          <i class="bi bi-sticky"></i> Eslatmalar
+        </div>
+        <div class="nav-item" onclick="showFavs()" id="nav-fav">
+          <i class="bi bi-star"></i> Sevimlilar
+          <span class="nav-badge" id="navBadgeFav" style="background:var(--am)">0</span>
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Fayl Xazinasi</div>
+        <div class="nav-item" onclick="showPage('fl')" id="nav-fl">
+          <i class="bi bi-folder-lock"></i> Fayllar
+          <span class="nav-badge" style="background:var(--gr)" id="navBadgeFiles">0</span>
+        </div>
+        <div class="nav-item" onclick="showPage('up')" id="nav-up">
+          <i class="bi bi-cloud-upload"></i> Fayl Yuklash
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-title">Xavfsizlik</div>
+        <div class="nav-item" onclick="showPage('au')" id="nav-au">
+          <i class="bi bi-journal-text"></i> Audit Jurnali
+        </div>
+        <div class="nav-item" onclick="showPage('pg')" id="nav-pg">
+          <i class="bi bi-shuffle"></i> Generator
+        </div>
+        <div class="nav-item" onclick="showPage('pr')" id="nav-pr">
+          <i class="bi bi-person-circle"></i> Profil
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-card" onclick="showPage('pr')">
+        <div class="avatar" id="sidebarAvatar" style="background:#3b82f6">A</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">Foydalanuvchi</div>
+          <div class="user-email" id="sidebarEmail">—</div>
+        </div>
+        <i class="bi bi-chevron-right" style="font-size:.75rem;color:var(--tx3)"></i>
+      </div>
+      <button class="btn btn-ghost btn-sm btn-full" style="margin-top:8px;justify-content:center;color:var(--rs)" onclick="doLogout()">
+        <i class="bi bi-box-arrow-left"></i> Chiqish
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <button class="menu-btn" id="menuBtn" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="search-wrap">
+      <i class="bi bi-search search-icon"></i>
+      <input id="globalSearch" placeholder="Qidirish... (Ctrl+K)" oninput="onGlobalSearch(this.value)">
+    </div>
+    <div class="topbar-actions">
+      <button class="theme-btn" onclick="toggleTheme()" title="Mavzu o'zgartirish">
+        <i class="bi bi-moon-stars" id="themeIcon"></i>
+      </button>
+      <button class="btn btn-primary btn-sm" onclick="openCreateModal()">
+        <i class="bi bi-plus"></i> Yangi
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div class="main-content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="page active" id="page-db">
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="page-title">Dashboard</div>
+          <div class="page-sub">Xavfsizlik holatingiz va so'nggi faoliyat</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon blue"><i class="bi bi-shield-lock-fill"></i></div>
+          <div class="stat-num" id="dsTot">0</div>
+          <div class="stat-label">Jami sirlar</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon purple"><i class="bi bi-key-fill"></i></div>
+          <div class="stat-num" id="dsPwd">0</div>
+          <div class="stat-label">Parollar</div>
+        </div>
+        <div class="stat-card cyan">
+          <div class="stat-icon cyan"><i class="bi bi-code-slash"></i></div>
+          <div class="stat-num" id="dsApi">0</div>
+          <div class="stat-label">API Kalitlar</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon green"><i class="bi bi-database-fill"></i></div>
+          <div class="stat-num" id="dsDb">0</div>
+          <div class="stat-label">Bazalar</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-icon amber"><i class="bi bi-star-fill"></i></div>
+          <div class="stat-num" id="dsFav">0</div>
+          <div class="stat-label">Sevimlilar</div>
+        </div>
+        <div class="stat-card rose">
+          <div class="stat-icon rose"><i class="bi bi-folder-lock-fill"></i></div>
+          <div class="stat-num" id="dsFl">0</div>
+          <div class="stat-label">Fayllar</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px" id="dbSecGrid">
+        <!-- Security health -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <h3 style="font-size:.95rem;font-weight:700">Parol Xavfsizligi</h3>
+            <div class="score-circle">
+              <svg width="90" height="90" viewBox="0 0 90 90">
+                <circle class="score-bg" cx="45" cy="45" r="37"/>
+                <circle class="score-fill" id="scoreFillCircle" cx="45" cy="45" r="37"
+                  stroke-dasharray="232.5" stroke-dashoffset="232.5" stroke="var(--gr)"/>
+              </svg>
+              <div class="score-text">
+                <div class="score-num" id="secScoreNum">0</div>
+                <div class="score-sub">Ball</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-bottom:12px">
+            <div style="flex:1;background:rgba(15,186,129,.08);border:1px solid rgba(15,186,129,.2);border-radius:var(--r-sm);padding:12px;text-align:center">
+              <div style="font-size:1.3rem;font-weight:800;color:var(--gr)" id="dbStrong">0</div>
+              <div style="font-size:.7rem;color:var(--tx3);margin-top:2px">Kuchli</div>
+            </div>
+            <div style="flex:1;background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.2);border-radius:var(--r-sm);padding:12px;text-align:center">
+              <div style="font-size:1.3rem;font-weight:800;color:var(--am)" id="dbMedium">0</div>
+              <div style="font-size:.7rem;color:var(--tx3);margin-top:2px">O'rtacha</div>
+            </div>
+            <div style="flex:1;background:rgba(244,75,110,.08);border:1px solid rgba(244,75,110,.2);border-radius:var(--r-sm);padding:12px;text-align:center">
+              <div style="font-size:1.3rem;font-weight:800;color:var(--rs)" id="dbWeak">0</div>
+              <div style="font-size:.7rem;color:var(--tx3);margin-top:2px">Zaif</div>
+            </div>
+          </div>
+          <div style="font-size:.75rem;color:var(--tx3)">
+            <i class="bi bi-shield-check" style="color:var(--ac)"></i>
+            AES-256-CBC shifrlash bilan himoyalangan
+          </div>
+        </div>
+
+        <!-- Recent activity -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <h3 style="font-size:.95rem;font-weight:700">So'nggi Faoliyat</h3>
+            <button class="btn btn-ghost btn-sm" onclick="showPage('au')">Hammasi →</button>
+          </div>
+          <div id="dbLogs"></div>
+        </div>
+      </div>
+
+      <div class="secrets-table">
+        <div class="table-header">
+          <h3>So'nggi Sirlar</h3>
+          <button class="btn btn-ghost btn-sm" onclick="showPage('sc')">Barchasi →</button>
+        </div>
+        <div id="dbRecent"></div>
+      </div>
+    </div>
+
+    <!-- ═══ SECRETS PAGE ═══ -->
+    <div class="page" id="page-sc">
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="page-title" id="scTitle">Barcha Sirlar</div>
+          <div class="page-sub">AES-256-CBC bilan shifrlangan maxfiy ma'lumotlar</div>
+        </div>
+        <button class="btn btn-primary" onclick="openCreateModal()">
+          <i class="bi bi-plus-lg"></i> Yangi Qo'shish
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-chip active" onclick="setFilter('all',this)">Hammasi</div>
+        <div class="filter-chip" onclick="setFilter('password',this)"><i class="bi bi-key"></i> Parollar</div>
+        <div class="filter-chip" onclick="setFilter('api_key',this)"><i class="bi bi-code-slash"></i> API</div>
+        <div class="filter-chip" onclick="setFilter('database',this)"><i class="bi bi-database"></i> Bazalar</div>
+        <div class="filter-chip" onclick="setFilter('note',this)"><i class="bi bi-sticky"></i> Eslatmalar</div>
+        <div class="filter-chip" onclick="setFilter('favorite',this)"><i class="bi bi-star"></i> Sevimlilar</div>
+        <div style="margin-left:auto">
+          <div class="input-wrap">
+            <input class="form-control" id="scSearch" placeholder="🔍 Qidirish..." style="padding:8px 12px;font-size:.84rem;width:220px" oninput="applyFilters()">
+          </div>
+        </div>
+      </div>
+
+      <div class="secrets-table" id="scList">
+        <div class="empty-state">
+          <span class="empty-icon">🔒</span>
+          <div class="empty-title">Hali hech narsa qo'shilmagan</div>
+          <div class="empty-sub">Birinchi maxfiy ma'lumotingizni shifrlang</div>
+          <button class="btn btn-primary" onclick="openCreateModal()"><i class="bi bi-plus"></i> Qo'shish</button>
+        </div>
+      </div>
+      <div class="pagination" id="scPagination"></div>
+    </div>
+
+    <!-- ═══ FILES PAGE ═══ -->
+    <div class="page" id="page-fl">
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="page-title">Fayl Xazinasi</div>
+          <div class="page-sub">AES-256-CBC bilan shifrlangan fayllar</div>
+        </div>
+        <button class="btn btn-primary" onclick="showPage('up')">
+          <i class="bi bi-cloud-upload"></i> Yuklash
+        </button>
+      </div>
+      <div style="margin-bottom:14px">
+        <input class="form-control" id="fileSearch" placeholder="🔍 Fayl qidirish..." style="max-width:320px" oninput="filterFiles()">
+      </div>
+      <div class="secrets-table" id="flList">
+        <div class="empty-state">
+          <span class="empty-icon">📁</span>
+          <div class="empty-title">Hali fayl yuklanmagan</div>
+          <div class="empty-sub">Maxfiy fayllaringizni shifrlash uchun yuklang</div>
+          <button class="btn btn-primary" onclick="showPage('up')"><i class="bi bi-cloud-upload"></i> Yuklash</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ UPLOAD PAGE ═══ -->
+    <div class="page" id="page-up">
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="page-title">Fayl Yuklash</div>
+          <div class="page-sub">Fayllaringizni AES-256-CBC bilan shifrlang</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:18px"><i class="bi bi-file-earmark-arrow-up" style="color:var(--ac)"></i> Fayl Shifrlash</h3>
+          <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <span class="drop-icon">📂</span>
+            <div style="font-weight:600;margin-bottom:4px">Fayl tanlash yoki sudrab tashlash</div>
+            <div style="font-size:.78rem;color:var(--tx3)">txt, pdf, png, jpg, doc, docx, xlsx, csv, json, zip, py, md (max 10MB)</div>
+            <input type="file" id="fileInput" style="display:none" onchange="onFileSelect(this)">
+          </div>
+          <div class="file-preview-box" id="filePreview" style="display:none">
+            <i class="bi bi-file-earmark" style="font-size:1.4rem;color:var(--ac)"></i>
+            <div style="flex:1">
+              <div style="font-weight:600;font-size:.86rem" id="fpName">—</div>
+              <div style="font-size:.74rem;color:var(--tx3)" id="fpSize">—</div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:14px">
+            <label class="form-label">Shifrlash paroli</label>
+            <div class="input-wrap">
+              <input class="form-control" id="upPwd" type="password" placeholder="Kamida 6 belgi">
+              <span class="input-toggle" onclick="toggle('upPwd',this)"><i class="bi bi-eye"></i></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tavsif (ixtiyoriy)</label>
+            <input class="form-control" id="upDesc" type="text" placeholder="Fayl haqida qisqacha...">
+          </div>
+          <div class="crypto-info">
+            <h4>🔒 Shifrlash Parametrlari</h4>
+            <div class="crypto-row"><span class="crypto-key">Algoritm</span><span class="crypto-val">AES-256-CBC</span></div>
+            <div class="crypto-row"><span class="crypto-key">Kalit hosil</span><span class="crypto-val">PBKDF2-HMAC-SHA256</span></div>
+            <div class="crypto-row"><span class="crypto-key">Iteratsiyalar</span><span class="crypto-val">100 000</span></div>
+            <div class="crypto-row"><span class="crypto-key">Yaxlitlik</span><span class="crypto-val">SHA-256 checksum</span></div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="uploadFile()">
+            <i class="bi bi-lock"></i> Shifrlash va Yuklash
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:18px"><i class="bi bi-textarea-t" style="color:var(--ac2)"></i> Matn Shifrlash</h3>
+          <div class="form-group">
+            <label class="form-label">Fayl nomi</label>
+            <input class="form-control" id="upTxtName" type="text" placeholder="masalan: maxfiy.txt">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Matn kontenti</label>
+            <textarea class="form-control" id="upTxtContent" rows="8" placeholder="Shifrlash kerak bo'lgan matningizni kiriting..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Shifrlash paroli</label>
+            <div class="input-wrap">
+              <input class="form-control" id="upTxtPwd" type="password" placeholder="Kamida 6 belgi">
+              <span class="input-toggle" onclick="toggle('upTxtPwd',this)"><i class="bi bi-eye"></i></span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="uploadText()">
+            <i class="bi bi-lock"></i> Shifrlash va Saqlash
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ AUDIT PAGE ═══ -->
+    <div class="page" id="page-au">
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="page-title">Audit Jurnali</div>
+          <div class="page-sub">Barcha xavfsizlik amallari ro'yxati</div>
+        </div>
+        <button class="btn btn-secondary" onclick="loadAudit()"><i class="bi bi-arrow-clockwise"></i> Yangilash</button>
+      </div>
+      <div class="card" id="auList">
+        <div class="empty-state">
+          <span class="empty-icon">📋</span>
+          <div class="empty-title">Audit log bo'sh</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ GENERATOR PAGE ═══ -->
+    <div class="page" id="page-pg">
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="page-title">Kalit Generator</div>
+          <div class="page-sub">Kriptografik xavfsiz parol va API kalit generatsiyasi</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <!-- Password Generator -->
+        <div class="card">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:18px">
+            <i class="bi bi-key" style="color:var(--ac)"></i> Parol Generatori
+          </h3>
+          <div class="form-group">
+            <label class="form-label">Uzunlik: <span id="lenVal">16</span> belgi</label>
+            <input type="range" class="len-slider" id="lenSlider" min="8" max="64" value="16" oninput="document.getElementById('lenVal').textContent=this.value">
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.86rem">
+              <input type="checkbox" id="useSymbols" checked> Maxsus belgilar (!@#$%^&*)
+            </label>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="generatePwd()">
+            <i class="bi bi-arrow-repeat"></i> Generatsiya
+          </button>
+          <div class="gen-result" id="genResult" style="display:none">
+            <div class="gen-pwd" id="genPwd"></div>
+            <button class="btn btn-ghost btn-icon btn-sm" onclick="copyGen()" title="Nusxalash"><i class="bi bi-clipboard"></i></button>
+          </div>
+          <div class="strength-meter" id="genStrengthMeter" style="display:none">
+            <div class="strength-bar-full">
+              <div class="strength-fill-full" id="genStrengthFill"></div>
+            </div>
+            <div class="strength-label" id="genStrengthLabel"></div>
+          </div>
+        </div>
+
+        <!-- API Key Generator -->
+        <div class="card">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:18px">
+            <i class="bi bi-code-slash" style="color:var(--ac2)"></i> API Kalit Generatori
+          </h3>
+          <div style="background:var(--sf2);border:1px solid var(--bd2);border-radius:var(--r-md);padding:16px;margin-bottom:16px">
+            <div style="font-size:.75rem;color:var(--tx3);margin-bottom:6px">FORMAT</div>
+            <div style="font-family:var(--mono);font-size:.82rem;color:var(--ac)">sk-[48 tasodifiy belgi]</div>
+            <div style="font-size:.73rem;color:var(--tx3);margin-top:6px">Python <code>secrets</code> moduli (CSPRNG)</div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="generateApiKey()">
+            <i class="bi bi-arrow-repeat"></i> API Kalit Yaratish
+          </button>
+          <div class="gen-result" id="genApiResult" style="display:none">
+            <div class="gen-pwd" id="genApiKey" style="font-size:.78rem"></div>
+            <button class="btn btn-ghost btn-icon btn-sm" onclick="copyApiKey()" title="Nusxalash"><i class="bi bi-clipboard"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password Strength Checker -->
+      <div class="card" style="margin-top:20px">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:16px">
+          <i class="bi bi-shield-check" style="color:var(--gr)"></i> Parol Kuchi Tekshiruvi
+        </h3>
+        <div class="form-group">
+          <div class="input-wrap">
+            <input class="form-control" id="chkPwd" type="password" placeholder="Parolingizni kiriting..." oninput="checkPwdStrength()">
+            <span class="input-toggle" onclick="toggle('chkPwd',this)"><i class="bi bi-eye"></i></span>
+          </div>
+        </div>
+        <div class="strength-meter" id="chkMeter" style="display:none">
+          <div class="strength-bar-full" style="height:8px">
+            <div class="strength-fill-full" id="chkFill"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px">
+            <div class="strength-label" id="chkLabel"></div>
+            <div style="font-size:.75rem;color:var(--tx3)" id="chkScore"></div>
+          </div>
+          <div id="chkTips" style="margin-top:10px;font-size:.78rem;color:var(--tx3)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROFILE PAGE ═══ -->
+    <div class="page" id="page-pr">
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="page-title">Profil</div>
+          <div class="page-sub">Shaxsiy ma'lumotlar va sozlamalar</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:18px">Shaxsiy Ma'lumotlar</h3>
+          <div class="profile-header">
+            <div class="profile-avatar-lg" id="profileAvatar">A</div>
+            <div>
+              <div style="font-weight:700;font-size:1.05rem" id="profileName">—</div>
+              <div style="color:var(--tx3);font-size:.84rem" id="profileEmail">—</div>
+              <div style="font-size:.74rem;color:var(--tx3);margin-top:4px" id="profileJoined">—</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">To'liq ism</label>
+            <input class="form-control" id="profName" type="text" placeholder="Ism Familiya">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Avatar rangi</label>
+            <div class="color-pick" id="colorPick">
+              <div class="color-dot" style="background:#3b82f6" data-color="#3b82f6" onclick="selectColor(this)"></div>
+              <div class="color-dot" style="background:#8b5cf6" data-color="#8b5cf6" onclick="selectColor(this)"></div>
+              <div class="color-dot" style="background:#10b981" data-color="#10b981" onclick="selectColor(this)"></div>
+              <div class="color-dot" style="background:#f59e0b" data-color="#f59e0b" onclick="selectColor(this)"></div>
+              <div class="color-dot" style="background:#ef4444" data-color="#ef4444" onclick="selectColor(this)"></div>
+              <div class="color-dot" style="background:#06b6d4" data-color="#06b6d4" onclick="selectColor(this)"></div>
+              <div class="color-dot" style="background:#ec4899" data-color="#ec4899" onclick="selectColor(this)"></div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="saveProfile()">
+            <i class="bi bi-check-lg"></i> Saqlash
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:18px">Mavzu & Ko'rinish</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+            <div class="type-btn" id="thDark" onclick="setTheme('dark')">
+              <span class="type-icon">🌙</span> Qorong'u
+            </div>
+            <div class="type-btn" id="thLight" onclick="setTheme('light')">
+              <span class="type-icon">☀️</span> Yorug'
+            </div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--bd);margin-bottom:16px">
+          <h3 style="font-size:.95rem;font-weight:700;margin-bottom:12px">Tizim Ma'lumotlari</h3>
+          <div style="font-size:.8rem;color:var(--tx3);line-height:1.9">
+            <div>🔐 <b style="color:var(--tx)">Shifrlash:</b> AES-256-CBC</div>
+            <div>🔑 <b style="color:var(--tx)">Kalit hosil:</b> PBKDF2-HMAC-SHA256</div>
+            <div>🔁 <b style="color:var(--tx)">Iteratsiyalar:</b> 100 000</div>
+            <div>✅ <b style="color:var(--tx)">Yaxlitlik:</b> SHA-256 Checksum</div>
+            <div>🛡️ <b style="color:var(--tx)">Auth:</b> JWT Bearer Token</div>
+            <div>🗄️ <b style="color:var(--tx)">Backend:</b> Python 3 / Flask</div>
+            <div>🆕 <b style="color:var(--tx)">Versiya:</b> SecureCloud v9.0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main-content -->
+</div><!-- end mainWrap -->
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- Create/Edit Secret Modal -->
+<div class="modal-overlay" id="crModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="crTitle"><i class="bi bi-plus-circle" style="color:var(--ac)"></i> Yangi Sir Qo'shish</div>
+      <div class="modal-close" onclick="hideModal('crModal')"><i class="bi bi-x-lg"></i></div>
+    </div>
+    <div class="modal-body">
+      <!-- Type selector -->
+      <div class="form-group">
+        <label class="form-label">Sir turi</label>
+        <div class="type-grid">
+          <div class="type-btn active" data-type="password" onclick="selectType('password',this)">
+            <span class="type-icon">🔑</span>Parol
+          </div>
+          <div class="type-btn" data-type="api_key" onclick="selectType('api_key',this)">
+            <span class="type-icon">⚡</span>API
+          </div>
+          <div class="type-btn" data-type="database" onclick="selectType('database',this)">
+            <span class="type-icon">🗄️</span>Baza
+          </div>
+          <div class="type-btn" data-type="note" onclick="selectType('note',this)">
+            <span class="type-icon">📝</span>Eslatma
+          </div>
+          <div class="type-btn" data-type="other" onclick="selectType('other',this)">
+            <span class="type-icon">📦</span>Boshqa
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Sarlavha *</label>
+        <input class="form-control" id="cTitle" type="text" placeholder="masalan: Gmail parol">
+      </div>
+
+      <!-- PASSWORD fields -->
+      <div id="fPassword">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Foydalanuvchi nomi</label>
+            <input class="form-control" id="cUser" type="text" placeholder="username yoki email">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Parol *</label>
+            <div class="input-wrap">
+              <input class="form-control" id="cVal" type="password" placeholder="••••••••" oninput="onValInput()">
+              <span class="input-toggle" onclick="toggle('cVal',this)"><i class="bi bi-eye"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="strength-meter" id="valStrengthMeter">
+          <div class="strength-bar-full"><div class="strength-fill-full" id="valStrFill"></div></div>
+          <div class="strength-label" id="valStrLabel"></div>
+        </div>
+        <div class="form-group" style="margin-top:10px">
+          <label class="form-label">Veb-sayt URL</label>
+          <input class="form-control" id="cUrl" type="url" placeholder="https://example.com">
+        </div>
+        <div style="margin-bottom:10px">
+          <button class="btn btn-secondary btn-sm" onclick="fillGenPwd()">
+            <i class="bi bi-arrow-repeat"></i> Kuchli parol yaratish
+          </button>
+        </div>
+      </div>
+
+      <!-- API KEY fields -->
+      <div id="fApiKey" style="display:none">
+        <div class="form-group">
+          <label class="form-label">API Kalit *</label>
+          <div class="input-wrap">
+            <input class="form-control" id="cApiVal" type="password" placeholder="sk-...">
+            <span class="input-toggle" onclick="toggle('cApiVal',this)"><i class="bi bi-eye"></i></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Xizmat URL</label>
+          <input class="form-control" id="cApiUrl" type="url" placeholder="https://api.example.com">
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="fillGenApiKey()">
+          <i class="bi bi-arrow-repeat"></i> API Kalit Yaratish
+        </button>
+      </div>
+
+      <!-- DATABASE fields -->
+      <div id="fDatabase" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Host *</label>
+            <input class="form-control" id="cDbHost" type="text" placeholder="localhost">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Port</label>
+            <input class="form-control" id="cDbPort" type="number" placeholder="5432">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Baza nomi *</label>
+            <input class="form-control" id="cDbName" type="text" placeholder="mydb">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Foydalanuvchi</label>
+            <input class="form-control" id="cDbUser" type="text" placeholder="postgres">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Baza paroli *</label>
+          <div class="input-wrap">
+            <input class="form-control" id="cDbPwd" type="password" placeholder="••••••••">
+            <span class="input-toggle" onclick="toggle('cDbPwd',this)"><i class="bi bi-eye"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTE fields -->
+      <div id="fNote" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Maxfiy matn *</label>
+          <textarea class="form-control" id="cNoteVal" rows="5" placeholder="Maxfiy eslatmangizni kiriting..."></textarea>
+        </div>
+      </div>
+
+      <!-- OTHER fields -->
+      <div id="fOther" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Qiymat *</label>
+          <div class="input-wrap">
+            <input class="form-control" id="cOtherVal" type="password" placeholder="Maxfiy qiymat">
+            <span class="input-toggle" onclick="toggle('cOtherVal',this)"><i class="bi bi-eye"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:8px">
+        <div class="form-group">
+          <label class="form-label">Kategoriya</label>
+          <input class="form-control" id="cCategory" type="text" placeholder="masalan: Ish, Shaxsiy">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Teglar</label>
+          <input class="form-control" id="cTags" type="text" placeholder="muhim, ish, ...">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Master parol *</label>
+        <div class="input-wrap">
+          <input class="form-control" id="cMasterPwd" type="password" placeholder="Shifrlash uchun master parol">
+          <span class="input-toggle" onclick="toggle('cMasterPwd',this)"><i class="bi bi-eye"></i></span>
+        </div>
+        <div class="form-hint">Master parolni eslab qoling — yo'qotilsa tiklab bo'lmaydi!</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="hideModal('crModal')">Bekor qilish</button>
+      <button class="btn btn-primary" id="crSubmitBtn" onclick="submitSecret()">
+        <i class="bi bi-lock"></i> Shifrlash va Saqlash
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- View Secret Modal -->
+<div class="modal-overlay" id="vsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="vsTitle"><i class="bi bi-eye" style="color:var(--ac)"></i> Sir Ko'rish</div>
+      <div class="modal-close" onclick="hideModal('vsModal')"><i class="bi bi-x-lg"></i></div>
+    </div>
+    <div class="modal-body" id="vsBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="hideModal('vsModal')">Yopish</button>
+      <button class="btn btn-ghost" onclick="editFromView()"><i class="bi bi-pencil"></i> Tahrirlash</button>
+      <button class="btn btn-danger" onclick="delFromView()"><i class="bi bi-trash3"></i> O'chirish</button>
+    </div>
+  </div>
+</div>
+
+<!-- Master Password Modal -->
+<div class="modal-overlay" id="mpModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <div class="modal-title" id="mpTitle"><i class="bi bi-shield-lock" style="color:var(--ac)"></i> Master Parol</div>
+      <div class="modal-close" onclick="hideModal('mpModal')"><i class="bi bi-x-lg"></i></div>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:.84rem;color:var(--tx2);margin-bottom:14px" id="mpDesc">
+        Ma'lumotni deshifrlash uchun master parolni kiriting
+      </div>
+      <div class="input-wrap">
+        <input class="form-control" id="mpInput" type="password" placeholder="Master parol...">
+        <span class="input-toggle" onclick="toggle('mpInput',this)"><i class="bi bi-eye"></i></span>
+      </div>
+      <div style="color:var(--rs);font-size:.78rem;margin-top:8px;display:none" id="mpError">
+        <i class="bi bi-exclamation-triangle"></i> <span id="mpErrTxt">Xato</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="hideModal('mpModal')">Bekor</button>
+      <button class="btn btn-primary" onclick="confirmMp()"><i class="bi bi-unlock"></i> Deshifrlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <div class="modal-title" style="color:var(--rs)"><i class="bi bi-exclamation-triangle"></i> O'chirishni Tasdiqlash</div>
+      <div class="modal-close" onclick="hideModal('confirmModal')"><i class="bi bi-x-lg"></i></div>
+    </div>
+    <div class="modal-body">
+      <div style="font-weight:600;margin-bottom:6px" id="confTitle">O'chirishni tasdiqlaysizmi?</div>
+      <div style="font-size:.84rem;color:var(--tx3);margin-bottom:16px" id="confDesc">Bu amalni ortga qaytarib bo'lmaydi.</div>
+      <div class="form-group">
+        <label class="form-label">Master parol bilan tasdiqlang</label>
+        <input class="form-control" id="confPwd" type="password" placeholder="Master parol...">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="hideModal('confirmModal')">Bekor</button>
+      <button class="btn btn-danger" onclick="confirmDeleteAction()"><i class="bi bi-trash3"></i> O'chirish</button>
+    </div>
+  </div>
+</div>
+
+<!-- File Decrypt Modal -->
+<div class="modal-overlay" id="fdModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <div class="modal-title"><i class="bi bi-unlock" style="color:var(--gr)"></i> Fayl Deshifrlash</div>
+      <div class="modal-close" onclick="hideModal('fdModal')"><i class="bi bi-x-lg"></i></div>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:.84rem;color:var(--tx2);margin-bottom:14px">Faylni deshifrlash uchun parol kiriting</div>
+      <div class="input-wrap">
+        <input class="form-control" id="fdPwd" type="password" placeholder="Shifrlash paroli...">
+        <span class="input-toggle" onclick="toggle('fdPwd',this)"><i class="bi bi-eye"></i></span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="hideModal('fdModal')">Bekor</button>
+      <button class="btn btn-primary" onclick="confirmFd()"><i class="bi bi-unlock"></i> Deshifrlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- View File/Encrypted Modal -->
+<div class="modal-overlay" id="vfModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="vfTitle">Ko'rish</div>
+      <div class="modal-close" onclick="hideModal('vfModal')"><i class="bi bi-x-lg"></i></div>
+    </div>
+    <div class="modal-body">
+      <div id="vfContent" style="font-size:.88rem;line-height:1.7"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="hideModal('vfModal')">Yopish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//   SecureCloud — Frontend JavaScript Moduli
+//   Arxitektura: SPA (Single Page Application)
+// ═══════════════════════════════════════════════
+
+const API = '/api';
+let tok = localStorage.getItem('sc_token');
+let CU = null;   // Current user
+let AS = [];     // All secrets
+let AF = [];     // All files
+let curSid = null, curFid = null, curFn = null, curFt = null;
+let mpAction = null;
+let editMode = false, editId = null;
+let curPage = 1, curFilter = 'all', perPage = 12;
+let selectedType = 'password';
+let selectedColor = '#3b82f6';
+
+// Type icons
+const TI = {
+  password: {ic:'key-fill',      bg:'rgba(79,142,247,.1)',  cl:'#4f8ef7',  badge:'badge-pwd',  l:'Parol'},
+  api_key:  {ic:'code-slash',    bg:'rgba(124,111,245,.1)', cl:'#7c6ff5',  badge:'badge-api',  l:'API Kalit'},
+  database: {ic:'database-fill', bg:'rgba(15,186,129,.1)',  cl:'#0fba81',  badge:'badge-db',   l:'Baza'},
+  note:     {ic:'sticky-fill',   bg:'rgba(245,166,35,.1)',  cl:'#f5a623',  badge:'badge-note', l:'Eslatma'},
+  other:    {ic:'box-fill',      bg:'rgba(148,163,184,.1)', cl:'#94a3b8',  badge:'badge-other',l:'Boshqa'},
+};
+
+// Audit action labels
+const AUDIT_LABELS = {
+  SECRET_CREATED:'Sir qo\'shildi', SECRET_VIEWED:'Sir ko\'rildi',
+  SECRET_UPDATED:'Sir yangilandi', SECRET_DELETED:'Sir o\'chirildi',
+  SECRET_DECRYPT_FAIL:'Deshifrlash xatosi', LOGIN:'Kirish',
+  LOGIN_FAILED:'Kirish xatosi', LOGOUT:'Chiqish',
+  FILE_UPLOADED:'Fayl yuklandi', FILE_ACCESSED:'Fayl ochildi',
+  FILE_DELETED:'Fayl o\'chirildi', REGISTER:'Ro\'yxatdan o\'tish',
+  DECRYPT_FAILED:'Deshifrlash xatosi', PROFILE_UPDATED:'Profil yangilandi',
+};
+
+// ─── UTILS ───
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toast(msg, type='info', dur=3000) {
+  const icons = {success:'✅', error:'❌', info:'ℹ️', warn:'⚠️'};
+  const b = document.getElementById('toastBox');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span>${icons[type]||'📢'}</span><span>${msg}</span>`;
+  b.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transform='translateX(30px)'; t.style.transition='all .3s'; setTimeout(()=>t.remove(),300); }, dur);
+}
+
+function fmtSz(n) {
+  if (!n) return '0 B';
+  if (n < 1024) return n + ' B';
+  if (n < 1024*1024) return (n/1024).toFixed(1) + ' KB';
+  return (n/(1024*1024)).toFixed(2) + ' MB';
+}
+
+function fmtDt(s) {
+  if (!s) return '—';
+  const d = new Date(s);
+  return d.toLocaleDateString('uz-UZ') + ' ' + d.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'});
+}
+
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => toast('Nusxalandi! 📋','success',1500));
+}
+
+function toggle(id, el) {
+  const inp = document.getElementById(id);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  el.innerHTML = show ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+}
+
+function showModal(id)  { document.getElementById(id).classList.add('open'); }
+function hideModal(id)  { document.getElementById(id).classList.remove('open'); }
+
+async function apiFetch(path, opts={}) {
+  const headers = {'Content-Type':'application/json'};
+  if (tok) headers['Authorization'] = 'Bearer ' + tok;
+  const defaultOpts = {method:'GET', headers, ...opts};
+  if (opts.body && typeof opts.body === 'object') defaultOpts.body = JSON.stringify(opts.body);
+  try {
+    return await fetch(API + path, defaultOpts);
+  } catch(e) { return null; }
+}
+
+function showProgress(txt='Ishlanmoqda...') {
+  document.getElementById('progressText').textContent = txt;
+  document.getElementById('progressOverlay').classList.add('show');
+}
+function hideProgress() { document.getElementById('progressOverlay').classList.remove('show'); }
+
+// ─── STRENGTH ───
+
+function strengthInfo(score) {
+  if (score >= 70) return {label:'💪 Kuchli', color:'var(--gr)', cls:'s-strong'};
+  if (score >= 40) return {label:"⚡ O'rtacha", color:'var(--am)', cls:'s-medium'};
+  return {label:'⚠️ Zaif', color:'var(--rs)', cls:'s-weak'};
+}
+
+function renderStrength(fillId, labelId, score) {
+  const si = strengthInfo(score);
+  const fillEl = document.getElementById(fillId);
+  const lblEl  = document.getElementById(labelId);
+  if (fillEl) { fillEl.style.width = score+'%'; fillEl.style.background = si.color; }
+  if (lblEl)  { lblEl.textContent = si.label; lblEl.style.color = si.color; }
+}
+
+function onValInput() {
+  const v = document.getElementById('cVal').value;
+  if (!v) { document.getElementById('valStrengthMeter').style.opacity='0'; return; }
+  document.getElementById('valStrengthMeter').style.opacity='1';
+  const score = calcStrength(v);
+  renderStrength('valStrFill', 'valStrLabel', score);
+}
+
+function calcStrength(pwd) {
+  let s = 0;
+  if (pwd.length >= 8) s+=20;
+  if (pwd.length >= 12) s+=10;
+  if (pwd.length >= 16) s+=10;
+  if (/[a-z]/.test(pwd)) s+=15;
+  if (/[A-Z]/.test(pwd)) s+=15;
+  if (/\d/.test(pwd)) s+=15;
+  if (/[!@#$%^&*(),.?":{}|<>_\-\+\=\[\]]/.test(pwd)) s+=15;
+  return Math.min(s, 100);
+}
+
+// ─── AUTH ───
+
+function switchAuthTab(t) {
+  document.getElementById('loginForm').style.display = t==='login'?'block':'none';
+  document.getElementById('regForm').style.display   = t==='reg'?'block':'none';
+  document.getElementById('tabLogin').classList.toggle('active', t==='login');
+  document.getElementById('tabReg').classList.toggle('active', t==='reg');
+}
+
+async function doLogin() {
+  const email = document.getElementById('lEmail').value.trim();
+  const password = document.getElementById('lPwd').value;
+  if (!email || !password) { toast('Email va parol kiriting','error'); return; }
+  showProgress('Tizimga kirish...');
+  const r = await apiFetch('/auth/login', {method:'POST', body:{email, password}});
+  hideProgress();
+  if (!r) { toast('Serverga ulanib bo\'lmadi','error'); return; }
+  const d = await r.json();
+  if (!r.ok) { toast(d.error||'Xato','error'); return; }
+  tok = d.access_token;
+  localStorage.setItem('sc_token', tok);
+  CU = d.user;
+  initApp();
+}
+
+async function doRegister() {
+  const full_name = document.getElementById('rName').value.trim();
+  const email     = document.getElementById('rEmail').value.trim();
+  const password  = document.getElementById('rPwd').value;
+  if (!email || !password) { toast('Barcha maydonlarni to\'ldiring','error'); return; }
+  showProgress("Ro'yxatdan o'tish...");
+  const r = await apiFetch('/auth/register', {method:'POST', body:{email, password, full_name}});
+  hideProgress();
+  if (!r) { toast('Server xatosi','error'); return; }
+  const d = await r.json();
+  if (!r.ok) { toast(d.error||'Xato','error'); return; }
+  toast("Ro'yxatdan o'tildi! Kiring.",'success');
+  switchAuthTab('login');
+  document.getElementById('lEmail').value = email;
+}
+
+function doLogout() {
+  tok = null; CU = null; AS = []; AF = [];
+  localStorage.removeItem('sc_token');
+  document.getElementById('mainWrap').style.display = 'none';
+  document.getElementById('authWrap').style.display = 'flex';
+  toast('Chiqildi 👋','info');
+}
+
+// ─── INIT ───
+
+async function initApp() {
+  document.getElementById('authWrap').style.display = 'none';
+  document.getElementById('mainWrap').style.display = 'flex';
+  if (!CU) {
+    const r = await apiFetch('/auth/me');
+    if (r && r.ok) { const d = await r.json(); CU = d.user; }
+    else { doLogout(); return; }
+  }
+  updateUserUI();
+  await loadSecrets();
+  await loadFiles();
+  loadDashboard();
+  showPage('db');
+}
+
+function updateUserUI() {
+  if (!CU) return;
+  const letter = (CU.full_name || CU.email||'U')[0].toUpperCase();
+  const col = CU.avatar_color || '#3b82f6';
+  document.getElementById('sidebarAvatar').textContent = letter;
+  document.getElementById('sidebarAvatar').style.background = col;
+  document.getElementById('sidebarName').textContent  = CU.full_name || 'Foydalanuvchi';
+  document.getElementById('sidebarEmail').textContent = CU.email || '';
+  // Profile page
+  document.getElementById('profileAvatar').textContent = letter;
+  document.getElementById('profileAvatar').style.background = col;
+  document.getElementById('profileName').textContent  = CU.full_name || '—';
+  document.getElementById('profileEmail').textContent = CU.email || '—';
+  document.getElementById('profileJoined').textContent = CU.created_at ? "Ro'yxatdan: " + fmtDt(CU.created_at) : '';
+  document.getElementById('profName').value = CU.full_name || '';
+  selectedColor = col;
+  document.querySelectorAll('.color-dot').forEach(d => {
+    d.classList.toggle('active', d.dataset.color === col);
+  });
+}
+
+// ─── NAVIGATION ───
+
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const pg = document.getElementById('page-' + p);
+  if (pg) pg.classList.add('active');
+  const nav = document.getElementById('nav-' + p);
+  if (nav) nav.classList.add('active');
+
+  const titles = {db:'Dashboard', sc:'Sirlar', fl:'Fayl Xazinasi', up:'Fayl Yuklash',
+                  au:'Audit Jurnali', pg:'Generator', pr:'Profil'};
+  document.getElementById('topbarTitle').textContent = titles[p] || '';
+
+  if (p === 'sc') { curFilter='all'; curPage=1; renderByPage(1); }
+  if (p === 'fl') loadFiles().then(() => renderFiles(AF));
+  if (p === 'au') loadAudit();
+  if (p === 'db') loadDashboard();
+  closeSidebar();
+}
+
+function filterAndShow(type) {
+  curFilter = type; curPage = 1;
+  showPage('sc');
+  const tc = document.querySelector(`#page-sc .filter-chip`);
+  // reset all chips
+  document.querySelectorAll('#page-sc .filter-chip').forEach(c => c.classList.remove('active'));
+}
+
+function showFavs() {
+  curFilter = 'favorite'; curPage = 1; showPage('sc');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+// ─── THEME ───
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+}
+
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('sc_theme', t);
+  document.getElementById('themeIcon').className = t==='dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+  document.getElementById('thDark').classList.toggle('active', t==='dark');
+  document.getElementById('thLight').classList.toggle('active', t==='light');
+}
+
+// ─── SECRETS LOAD ───
+
+async function loadSecrets() {
+  const r = await apiFetch('/secrets');
+  if (!r || !r.ok) return;
+  const d = await r.json();
+  AS = d.secrets || [];
+  const stats = d.stats || {};
+  // nav badges
+  document.getElementById('navBadgeTotal').textContent = stats.total || 0;
+  document.getElementById('navBadgeFav').textContent   = stats.favorites || 0;
+}
+
+// ─── SECRETS RENDER ───
+
+function getFilteredSecrets() {
+  const search = (document.getElementById('scSearch')?.value||'').toLowerCase();
+  let list = [...AS];
+  if (curFilter === 'favorite')   list = list.filter(s => s.is_favorite);
+  else if (curFilter !== 'all')   list = list.filter(s => s.secret_type === curFilter);
+  if (search) list = list.filter(s =>
+    s.title.toLowerCase().includes(search) ||
+    (s.category && s.category.toLowerCase().includes(search)) ||
+    (s.tags && s.tags.toLowerCase().includes(search))
+  );
+  return list;
+}
+
+function applyFilters() { curPage = 1; renderByPage(1); }
+
+function setFilter(f, el) {
+  curFilter = f; curPage = 1;
+  document.querySelectorAll('#page-sc .filter-chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderByPage(1);
+}
+
+function renderByPage(page) {
+  curPage = page;
+  const list = getFilteredSecrets();
+  const total = list.length;
+  const start = (page-1) * perPage;
+  const chunk = list.slice(start, start + perPage);
+  renderSecrets(chunk);
+  renderPagination(total, page);
+}
+
+function renderSecrets(list) {
+  const el = document.getElementById('scList');
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-state">
+      <span class="empty-icon">🔒</span>
+      <div class="empty-title">Hech narsa topilmadi</div>
+      <div class="empty-sub">Boshqa filtr yoki qidiruv so'zini sinab ko'ring</div>
+      <button class="btn btn-primary" onclick="openCreateModal()"><i class="bi bi-plus"></i> Qo'shish</button>
+    </div>`;
+    return;
+  }
+  el.innerHTML = list.map(s => {
+    const ti = TI[s.secret_type] || TI.other;
+    const str = s.strength_score || 0;
+    const si = strengthInfo(str);
+    const strBar = s.secret_type === 'password' ? `
+      <div style="display:flex;align-items:center;gap:5px">
+        <div class="strength-bar-sm"><div class="strength-fill-sm ${si.cls}" style="width:${str}%"></div></div>
+        <span style="font-size:.68rem;color:${si.color};font-weight:600">${str}</span>
+      </div>` : '';
+    return `<div class="secret-row">
+      <div class="sicon" style="background:${ti.bg};color:${ti.cl}"><i class="bi bi-${ti.ic}"></i></div>
+      <div class="sinfo">
+        <div class="stitle">${esc(s.title)}</div>
+        <div class="smeta">
+          <span class="badge ${ti.badge}">${ti.l}</span>
+          ${s.category ? `<span>${esc(s.category)}</span>` : ''}
+          ${s.tags ? `<span style="color:var(--tx3)">#${esc(s.tags)}</span>` : ''}
+          <span>${fmtDt(s.updated_at||s.created_at)}</span>
+          ${strBar}
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-icon" style="color:${s.is_favorite?'var(--am)':'var(--tx3)'};font-size:1rem;opacity:1"
+        onclick="toggleFav(${s.id})" title="Sevimli"><i class="bi bi-star${s.is_favorite?'-fill':''}"></i></button>
+      <div class="secret-actions">
+        <button class="btn btn-ghost btn-icon btn-sm" onclick="viewSecret(${s.id})" title="Ko'rish"><i class="bi bi-eye"></i></button>
+        <button class="btn btn-ghost btn-icon btn-sm" onclick="editSecret(${s.id})" title="Tahrirlash"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-ghost btn-icon btn-sm" style="color:var(--rs)" onclick="openConfirmDelete(${s.id})" title="O'chirish"><i class="bi bi-trash3"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPagination(total, page) {
+  const pages = Math.ceil(total / perPage);
+  const el = document.getElementById('scPagination');
+  if (pages <= 1) { el.innerHTML=''; return; }
+  let html = '';
+  for (let i = 1; i <= pages; i++) {
+    html += `<div class="pg-btn ${i===page?'active':''}" onclick="renderByPage(${i})">${i}</div>`;
+  }
+  el.innerHTML = html;
+}
+
+function onGlobalSearch(q) {
+  const lq = q.toLowerCase();
+  if (!lq) return;
+  const curPg = document.querySelector('.page.active');
+  if (curPg && curPg.id === 'page-sc') {
+    document.getElementById('scSearch').value = q;
+    applyFilters();
+  } else {
+    showPage('sc');
+    setTimeout(() => { document.getElementById('scSearch').value = q; applyFilters(); }, 50);
+  }
+}
+
+// ─── CREATE/EDIT MODAL ───
+
+function openCreateModal() {
+  editMode = false; editId = null;
+  resetCrForm();
+  document.getElementById('crTitle').innerHTML = '<i class="bi bi-plus-circle" style="color:var(--ac)"></i> Yangi Sir Qo\'shish';
+  document.getElementById('crSubmitBtn').innerHTML = '<i class="bi bi-lock"></i> Shifrlash va Saqlash';
+  showModal('crModal');
+}
+
+function resetCrForm() {
+  ['cTitle','cUser','cVal','cUrl','cApiVal','cApiUrl','cDbHost','cDbName','cDbUser','cDbPwd','cNoteVal','cOtherVal','cCategory','cTags','cMasterPwd'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('cDbPort').value = '5432';
+  document.getElementById('valStrengthMeter').style.opacity = '0';
+  selectType('password', document.querySelector('.type-btn[data-type="password"]'));
+}
+
+function selectType(type, el) {
+  selectedType = type;
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  ['fPassword','fApiKey','fDatabase','fNote','fOther'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+  const map = {password:'fPassword', api_key:'fApiKey', database:'fDatabase', note:'fNote', other:'fOther'};
+  if (map[type]) document.getElementById(map[type]).style.display = 'block';
+}
+
+async function submitSecret() {
+  const title    = document.getElementById('cTitle').value.trim();
+  const category = document.getElementById('cCategory').value.trim();
+  const tags     = document.getElementById('cTags').value.trim();
+  const masterPwd = document.getElementById('cMasterPwd').value;
+  if (!title)          { toast('Sarlavha kiriting','error'); return; }
+  if (masterPwd.length < 6) { toast("Master parol kamida 6 belgi bo'lishi kerak",'error'); return; }
+
+  let value = '', meta = {};
+  if (selectedType === 'password') {
+    value = document.getElementById('cVal').value;
+    meta  = {username: document.getElementById('cUser').value, url: document.getElementById('cUrl').value};
+  } else if (selectedType === 'api_key') {
+    value = document.getElementById('cApiVal').value;
+    meta  = {url: document.getElementById('cApiUrl').value};
+  } else if (selectedType === 'database') {
+    value = document.getElementById('cDbPwd').value;
+    meta  = {host: document.getElementById('cDbHost').value, port: document.getElementById('cDbPort').value,
+             dbname: document.getElementById('cDbName').value, username: document.getElementById('cDbUser').value};
+  } else if (selectedType === 'note') {
+    value = document.getElementById('cNoteVal').value;
+  } else {
+    value = document.getElementById('cOtherVal').value;
+  }
+  if (!value) { toast('Qiymat kiriting','error'); return; }
+
+  const body = {
+    title, secret_type: selectedType, value,
+    meta: JSON.stringify(meta), category, tags,
+    master_password: masterPwd
+  };
+
+  showProgress('AES-256-CBC shifrlash...');
+  let r;
+  if (editMode && editId) {
+    r = await apiFetch(`/secrets/${editId}`, {method:'PUT', body});
+  } else {
+    r = await apiFetch('/secrets', {method:'POST', body});
+  }
+  hideProgress();
+  if (!r) { toast('Server xatosi','error'); return; }
+  const d = await r.json();
+  if (!r.ok) { toast(d.error||'Xato','error'); return; }
+  toast(editMode ? 'Yangilandi! ✅' : 'Shifrlandi va saqlandi! 🔒','success');
+  hideModal('crModal');
+  await loadSecrets();
+  renderByPage(curPage);
+  loadDashboard();
+}
+
+// ─── VIEW SECRET ───
+
+function viewSecret(id) {
+  curSid = id;
+  const s = AS.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById('mpTitle').innerHTML = '<i class="bi bi-shield-lock" style="color:var(--ac)"></i> Master Parol';
+  document.getElementById('mpDesc').textContent = `"${s.title}" ni ko'rish uchun master parolni kiriting`;
+  document.getElementById('mpInput').value = '';
+  document.getElementById('mpError').style.display = 'none';
+  mpAction = 'view';
+  showModal('mpModal');
+  setTimeout(() => document.getElementById('mpInput').focus(), 200);
+}
+
+async function confirmMp() {
+  const pwd = document.getElementById('mpInput').value;
+  if (!pwd) { showMpError('Master parol kiriting'); return; }
+  const sid = curSid;
+  if (mpAction === 'view') {
+    showProgress('Deshifrlash...');
+    const r = await apiFetch(`/secrets/${sid}?master_password=${encodeURIComponent(pwd)}`);
+    hideProgress();
+    if (!r) { showMpError('Serverga ulanib bo\'lmadi'); return; }
+    if (!r.ok) { const d=await r.json(); showMpError(d.error||"Noto'g'ri master parol"); return; }
+    hideModal('mpModal');
+    const d = await r.json();
+    showSecretDetail(d, pwd);
+  } else if (mpAction === 'edit') {
+    showProgress('Deshifrlash...');
+    const r = await apiFetch(`/secrets/${sid}?master_password=${encodeURIComponent(pwd)}`);
+    hideProgress();
+    if (!r || !r.ok) { const d=r?await r.json():{error:'Xato'}; showMpError(d.error||"Noto'g'ri parol"); return; }
+    hideModal('mpModal');
+    const d = await r.json();
+    openEditForm(d, pwd);
+  }
+}
+
+function showMpError(msg) {
+  document.getElementById('mpErrTxt').textContent = msg;
+  document.getElementById('mpError').style.display = 'block';
+}
+
+function showSecretDetail(d, pwd) {
+  const ti = TI[d.secret_type] || TI.other;
+  let meta = {};
+  try { meta = JSON.parse(d.meta||'{}'); } catch(e) {}
+
+  let extraHtml = '';
+  if (d.secret_type === 'password') {
+    extraHtml = `
+      ${meta.username ? `<div class="form-group"><label class="form-label">Foydalanuvchi nomi</label><div class="value-box">${esc(meta.username)}<button class="btn btn-ghost btn-icon btn-sm value-copy-btn" onclick="copyText('${esc(meta.username)}')"><i class="bi bi-clipboard"></i></button></div></div>` : ''}
+      ${meta.url ? `<div class="form-group"><label class="form-label">URL</label><div class="value-box"><a href="${esc(meta.url)}" target="_blank" style="color:var(--ac)">${esc(meta.url)}</a></div></div>` : ''}`;
+  } else if (d.secret_type === 'database' && meta.host) {
+    extraHtml = `<div class="form-group"><label class="form-label">Ulanish Ma'lumotlari</label>
+      <div class="crypto-info">
+        <div class="crypto-row"><span class="crypto-key">Host</span><span class="crypto-val">${esc(meta.host)}</span></div>
+        ${meta.port ? `<div class="crypto-row"><span class="crypto-key">Port</span><span class="crypto-val">${esc(meta.port)}</span></div>` : ''}
+        ${meta.dbname ? `<div class="crypto-row"><span class="crypto-key">Baza</span><span class="crypto-val">${esc(meta.dbname)}</span></div>` : ''}
+        ${meta.username ? `<div class="crypto-row"><span class="crypto-key">User</span><span class="crypto-val">${esc(meta.username)}</span></div>` : ''}
+      </div></div>`;
+  } else if (d.secret_type === 'api_key' && meta.url) {
+    extraHtml = `<div class="form-group"><label class="form-label">Xizmat URL</label><div class="value-box">${esc(meta.url)}</div></div>`;
+  }
+
+  const strScore = d.strength_score || 0;
+  const si = strengthInfo(strScore);
+
+  document.getElementById('vsTitle').innerHTML = `<i class="bi bi-${ti.ic}" style="color:${ti.cl}"></i> ${esc(d.title)}`;
+  document.getElementById('vsBody').innerHTML = `
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+      <span class="badge ${ti.badge}">${ti.l}</span>
+      ${d.category ? `<span class="badge badge-other">${esc(d.category)}</span>` : ''}
+      ${d.tags ? `<span class="badge" style="background:var(--sf2);color:var(--tx3)">#${esc(d.tags)}</span>` : ''}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Asosiy Qiymat</label>
+      <div class="value-box">${esc(d.value)}<button class="btn btn-ghost btn-icon btn-sm value-copy-btn" onclick="copyText(this.closest('.value-box').textContent.trim())"><i class="bi bi-clipboard"></i></button></div>
+      ${d.secret_type === 'password' ? `<div class="strength-meter" style="margin-top:8px"><div class="strength-bar-full"><div class="strength-fill-full" style="width:${strScore}%;background:${si.color}"></div></div><div class="strength-label" style="color:${si.color};margin-top:4px">${si.label} (${strScore}/100)</div></div>` : ''}
+    </div>
+    ${extraHtml}
+    <div class="crypto-info" style="margin-top:12px">
+      <h4>🔒 Shifrlash Ma'lumoti</h4>
+      <div class="crypto-row"><span class="crypto-key">Algoritm</span><span class="crypto-val">AES-256-CBC</span></div>
+      <div class="crypto-row"><span class="crypto-key">Kalit hosil</span><span class="crypto-val">PBKDF2-HMAC-SHA256</span></div>
+      <div class="crypto-row"><span class="crypto-key">Yaxlitlik</span><span class="crypto-val">SHA-256 ✅</span></div>
+      <div class="crypto-row"><span class="crypto-key">Yangilangan</span><span class="crypto-val">${fmtDt(d.updated_at)}</span></div>
+    </div>`;
+  showModal('vsModal');
+}
+
+function editFromView() { hideModal('vsModal'); if (curSid) editSecret(curSid); }
+function delFromView()  { hideModal('vsModal'); if (curSid) openConfirmDelete(curSid); }
+
+function editSecret(id) {
+  curSid = id;
+  const s = AS.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById('mpTitle').innerHTML = '<i class="bi bi-pencil-square" style="color:var(--ac)"></i> Tahrirlash';
+  document.getElementById('mpDesc').textContent = `"${s.title}" ni tahrirlash uchun master parolni kiriting`;
+  document.getElementById('mpInput').value = '';
+  document.getElementById('mpError').style.display = 'none';
+  mpAction = 'edit';
+  showModal('mpModal');
+  setTimeout(() => document.getElementById('mpInput').focus(), 200);
+}
+
+function openEditForm(d, pwd) {
+  let meta = {};
+  try { meta = JSON.parse(d.meta||'{}'); } catch(e) {}
+  editMode = true; editId = d.id;
+  resetCrForm();
+  selectType(d.secret_type, document.querySelector(`.type-btn[data-type="${d.secret_type}"]`));
+  document.getElementById('cTitle').value    = d.title;
+  document.getElementById('cCategory').value = d.category||'';
+  document.getElementById('cTags').value     = d.tags||'';
+  document.getElementById('cMasterPwd').value = pwd;
+  if (d.secret_type === 'password') {
+    document.getElementById('cVal').value  = d.value;
+    document.getElementById('cUser').value = meta.username||'';
+    document.getElementById('cUrl').value  = meta.url||'';
+    onValInput();
+  } else if (d.secret_type === 'api_key') {
+    document.getElementById('cApiVal').value = d.value;
+    document.getElementById('cApiUrl').value = meta.url||'';
+  } else if (d.secret_type === 'database') {
+    document.getElementById('cDbPwd').value  = d.value;
+    document.getElementById('cDbHost').value = meta.host||'';
+    document.getElementById('cDbPort').value = meta.port||'5432';
+    document.getElementById('cDbName').value = meta.dbname||'';
+    document.getElementById('cDbUser').value = meta.username||'';
+  } else if (d.secret_type === 'note') {
+    document.getElementById('cNoteVal').value = d.value;
+  } else {
+    document.getElementById('cOtherVal').value = d.value;
+  }
+  document.getElementById('crTitle').innerHTML = '<i class="bi bi-pencil-square" style="color:var(--ac)"></i> Tahrirlash';
+  document.getElementById('crSubmitBtn').innerHTML = '<i class="bi bi-check-lg"></i> Yangilash';
+  showModal('crModal');
+}
+
+// ─── DELETE ───
+
+function openConfirmDelete(id) {
+  curSid = id;
+  const s = AS.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById('confTitle').textContent = `"${s.title}" ni o'chirishni tasdiqlaysizmi?`;
+  document.getElementById('confDesc').textContent = "Bu amalni ortga qaytarib bo'lmaydi.";
+  document.getElementById('confPwd').value = '';
+  showModal('confirmModal');
+  setTimeout(() => document.getElementById('confPwd').focus(), 200);
+}
+
+async function confirmDeleteAction() {
+  const pwd = document.getElementById('confPwd').value;
+  if (!pwd) { toast('Master parol kiriting','error'); return; }
+  const sid = curSid;
+  hideModal('confirmModal');
+  showProgress("O'chirilmoqda...");
+  const r = await apiFetch(`/secrets/${sid}`, {method:'DELETE', body:{master_password:pwd}});
+  hideProgress();
+  if (!r) { toast('Server xatosi','error'); return; }
+  const d = await r.json();
+  if (!r.ok) { toast(d.error||"Xato — parolni tekshiring",'error'); return; }
+  toast("O'chirildi! 🗑️",'success');
+  await loadSecrets();
+  renderByPage(curPage);
+  loadDashboard();
+}
+
+async function toggleFav(id) {
+  const r = await apiFetch(`/secrets/${id}/favorite`, {method:'POST'});
+  if (r && r.ok) { await loadSecrets(); renderByPage(curPage); }
+}
+
+// ─── PASSWORD & API KEY GENERATORS ───
+
+async function fillGenPwd() {
+  const r = await apiFetch('/secrets/generate-password?length=16&symbols=true');
+  if (!r || !r.ok) return;
+  const d = await r.json();
+  document.getElementById('cVal').value = d.password;
+  onValInput();
+  toast('Parol generatsiya qilindi!','success');
+}
+
+async function fillGenApiKey() {
+  const r = await apiFetch('/secrets/generate-apikey');
+  if (!r || !r.ok) return;
+  const d = await r.json();
+  document.getElementById('cApiVal').value = d.api_key;
+  toast('API kalit yaratildi!','success');
+}
+
+async function generatePwd() {
+  const len = document.getElementById('lenSlider').value;
+  const sym = document.getElementById('useSymbols').checked;
+  const r = await apiFetch(`/secrets/generate-password?length=${len}&symbols=${sym}`);
+  if (!r || !r.ok) return;
+  const d = await r.json();
+  document.getElementById('genPwd').textContent = d.password;
+  document.getElementById('genResult').style.display = 'flex';
+  document.getElementById('genStrengthMeter').style.display = 'block';
+  renderStrength('genStrengthFill', 'genStrengthLabel', d.strength||0);
+}
+
+function copyGen() {
+  const txt = document.getElementById('genPwd').textContent;
+  copyText(txt);
+}
+
+async function generateApiKey() {
+  const r = await apiFetch('/secrets/generate-apikey');
+  if (!r || !r.ok) return;
+  const d = await r.json();
+  document.getElementById('genApiKey').textContent = d.api_key;
+  document.getElementById('genApiResult').style.display = 'flex';
+}
+
+function copyApiKey() {
+  const txt = document.getElementById('genApiKey').textContent;
+  copyText(txt);
+}
+
+function checkPwdStrength() {
+  const pwd = document.getElementById('chkPwd').value;
+  const meter = document.getElementById('chkMeter');
+  if (!pwd) { meter.style.display='none'; return; }
+  meter.style.display = 'block';
+  const score = calcStrength(pwd);
+  const si = strengthInfo(score);
+  document.getElementById('chkFill').style.width   = score + '%';
+  document.getElementById('chkFill').style.background = si.color;
+  document.getElementById('chkLabel').textContent  = si.label;
+  document.getElementById('chkLabel').style.color  = si.color;
+  document.getElementById('chkScore').textContent  = `${score}/100 ball`;
+  const tips = [];
+  if (pwd.length < 12)         tips.push('• Uzunlikni 12+ belgiga oshiring');
+  if (!/[A-Z]/.test(pwd))      tips.push('• Katta harf qo\'shing (A-Z)');
+  if (!/[a-z]/.test(pwd))      tips.push('• Kichik harf qo\'shing (a-z)');
+  if (!/\d/.test(pwd))         tips.push('• Raqam qo\'shing (0-9)');
+  if (!/[!@#$%^&*]/.test(pwd)) tips.push('• Maxsus belgi qo\'shing (!@#$)');
+  document.getElementById('chkTips').innerHTML = tips.join('<br>');
+}
+
+// ─── FILES ───
+
+async function loadFiles() {
+  const r = await apiFetch('/files');
+  if (!r || !r.ok) return;
+  const d = await r.json();
+  AF = d.files || [];
+  document.getElementById('navBadgeFiles').textContent = AF.length;
+}
+
+function getFI(t) {
+  if (!t) return {i:'📄', bg:'rgba(79,142,247,.1)', cl:'#4f8ef7'};
+  if (t.includes('image'))  return {i:'🖼️', bg:'rgba(236,72,153,.1)', cl:'#f472b6'};
+  if (t.includes('pdf'))    return {i:'📕', bg:'rgba(239,68,68,.1)',   cl:'#f87171'};
+  if (t.includes('text'))   return {i:'📝', bg:'rgba(15,186,129,.1)',  cl:'#0fba81'};
+  if (t.includes('excel')||t.includes('sheet')) return {i:'📊', bg:'rgba(15,186,129,.1)', cl:'#0fba81'};
+  if (t.includes('word'))   return {i:'📘', bg:'rgba(79,142,247,.1)', cl:'#4f8ef7'};
+  if (t.includes('zip'))    return {i:'🗜️', bg:'rgba(245,166,35,.1)', cl:'#f5a623'};
+  return {i:'📄', bg:'rgba(100,116,139,.1)', cl:'#94a3b8'};
+}
+
+function renderFiles(fl) {
+  const el = document.getElementById('flList');
+  if (!fl.length) {
+    el.innerHTML = `<div class="empty-state">
+      <span class="empty-icon">📁</span>
+      <div class="empty-title">Hali fayl yuklanmagan</div>
+      <div class="empty-sub">Maxfiy fayllaringizni shifrlash uchun yuklang</div>
+      <button class="btn btn-primary" onclick="showPage('up')"><i class="bi bi-cloud-upload"></i> Yuklash</button>
+    </div>`;
+    return;
+  }
+  el.innerHTML = fl.map(f => {
+    const fi = getFI(f.file_type);
+    return `<div class="secret-row">
+      <div class="sicon" style="background:${fi.bg};color:${fi.cl}">${fi.i}</div>
+      <div class="sinfo">
+        <div class="stitle">${esc(f.original_filename)}</div>
+        <div class="smeta">
+          <span class="badge badge-green"><i class="bi bi-lock-fill"></i> AES-256</span>
+          <span>${fmtSz(f.file_size)}</span>
+          <span>${fmtDt(f.created_at)}</span>
+          ${f.description ? `<span>${esc(f.description)}</span>` : ''}
+        </div>
+      </div>
+      <div class="secret-actions" style="opacity:1;gap:4px">
+        <button class="btn btn-ghost btn-icon btn-sm" title="Shifrlangan ko'rish" onclick="viewEnc(${f.id},'${esc(f.original_filename)}')"><i class="bi bi-eye"></i></button>
+        <button class="btn btn-ghost btn-icon btn-sm" title="Deshifrlash va yuklab olish" onclick="openFd(${f.id},'${esc(f.original_filename)}','${f.file_type||''}')"><i class="bi bi-unlock"></i></button>
+        <button class="btn btn-ghost btn-icon btn-sm" style="color:var(--rs)" title="O'chirish" onclick="delFile(${f.id})"><i class="bi bi-trash3"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterFiles() {
+  const q = document.getElementById('fileSearch').value.toLowerCase();
+  renderFiles(AF.filter(f => f.original_filename.toLowerCase().includes(q)));
+}
+
+function onFileSelect(inp) {
+  const f = inp.files[0];
+  if (!f) return;
+  document.getElementById('fpName').textContent = f.name;
+  document.getElementById('fpSize').textContent = fmtSz(f.size);
+  document.getElementById('filePreview').style.display = 'flex';
+}
+
+async function uploadFile() {
+  const inp = document.getElementById('fileInput');
+  const pwd = document.getElementById('upPwd').value;
+  const desc = document.getElementById('upDesc').value;
+  if (!inp.files[0]) { toast('Fayl tanlanmadi','error'); return; }
+  if (pwd.length < 6) { toast('Shifrlash paroli kamida 6 belgi','error'); return; }
+  const fd = new FormData();
+  fd.append('file', inp.files[0]);
+  fd.append('encryption_password', pwd);
+  fd.append('description', desc);
+  showProgress('AES-256-CBC shifrlash...');
+  try {
+    const h = {}; if (tok) h['Authorization'] = 'Bearer ' + tok;
+    const r = await fetch(API+'/files/upload', {method:'POST', body:fd, headers:h});
+    const d = await r.json();
+    hideProgress();
+    if (!r.ok) { toast(d.error||'Xatolik','error'); return; }
+    toast('Shifrlandi va yuklandi! 🔒','success');
+    inp.value = '';
+    document.getElementById('filePreview').style.display = 'none';
+    document.getElementById('upPwd').value = '';
+    await loadFiles();
+    showPage('fl');
+  } catch(e) { hideProgress(); toast('Server xatosi','error'); }
+}
+
+async function uploadText() {
+  const c   = document.getElementById('upTxtContent').value.trim();
+  const pwd = document.getElementById('upTxtPwd').value;
+  const n   = document.getElementById('upTxtName').value || 'matn.txt';
+  if (!c)          { toast('Matn kiriting','error'); return; }
+  if (pwd.length<6){ toast('Paroli kamida 6 belgi','error'); return; }
+  const fd = new FormData();
+  fd.append('text_content', c); fd.append('filename', n); fd.append('encryption_password', pwd);
+  showProgress('Matn shifrlash...');
+  try {
+    const h = {}; if (tok) h['Authorization'] = 'Bearer ' + tok;
+    const r = await fetch(API+'/files/upload', {method:'POST', body:fd, headers:h});
+    const d = await r.json();
+    hideProgress();
+    if (!r.ok) { toast(d.error||'Xato','error'); return; }
+    toast('Shifrlandi va saqlandi! 🔒','success');
+    document.getElementById('upTxtContent').value = '';
+    document.getElementById('upTxtPwd').value = '';
+    await loadFiles(); showPage('fl');
+  } catch(e) { hideProgress(); toast('Server xatosi','error'); }
+}
+
+function openFd(id, n, t) {
+  curFid=id; curFn=n; curFt=t;
+  document.getElementById('fdPwd').value = '';
+  showModal('fdModal');
+  setTimeout(() => document.getElementById('fdPwd').focus(), 200);
+}
+function hideModal_fd() { hideModal('fdModal'); }
+
+async function confirmFd() {
+  const pwd = document.getElementById('fdPwd').value;
+  if (!pwd) { toast('Parol kiriting','error'); return; }
+  const id = curFid, nm = curFn;
+  hideModal('fdModal');
+  showProgress('Deshifrlash...');
+  try {
+    const r = await fetch(`${API}/files/${id}?password=${encodeURIComponent(pwd)}`,
+                         {headers:{'Authorization':'Bearer '+tok}});
+    hideProgress();
+    if (!r.ok) { const d = await r.json(); toast(d.error||"Noto'g'ri parol",'error'); return; }
+    const ct = r.headers.get('Content-Type') || '';
+    if (ct.includes('application/json')) {
+      const d = await r.json();
+      if (d.type === 'text') {
+        document.getElementById('vfTitle').innerHTML = '📄 ' + esc(d.filename);
+        document.getElementById('vfContent').innerHTML =
+          `<div class="value-box" style="white-space:pre-wrap;max-height:400px;overflow-y:auto">${esc(d.content)}</div>`;
+        showModal('vfModal');
+        toast('Deshifrlandi! 🔓','success');
+        return;
+      }
+    }
+    const blob = await r.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = nm;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('Deshifrlandi va yuklab olindi! 🔓','success');
+  } catch(e) { hideProgress(); toast('Server xatosi','error'); }
+}
+
+async function viewEnc(fid, fn) {
+  showProgress('Yuklanmoqda...');
+  const r = await apiFetch(`/files/${fid}/encrypted`);
+  hideProgress();
+  if (!r || !r.ok) { toast('Xatolik','error'); return; }
+  const d = await r.json();
+  document.getElementById('vfTitle').innerHTML = '🔒 Shifrlangan: ' + esc(fn);
+  document.getElementById('vfContent').innerHTML = `
+    <div class="crypto-info">
+      <h4>🔐 Shifrlash Parametrlari</h4>
+      <div class="crypto-row"><span class="crypto-key">Algoritm</span><span class="crypto-val">${d.algorithm||'AES-256-CBC'}</span></div>
+      <div class="crypto-row"><span class="crypto-key">KDF</span><span class="crypto-val">${d.kdf||'PBKDF2-HMAC-SHA256'}</span></div>
+      <div class="crypto-row"><span class="crypto-key">Hajm (shifrlangan)</span><span class="crypto-val">${d.encrypted_size} bayt</span></div>
+      <div class="crypto-row"><span class="crypto-key">IV</span><span class="crypto-val" style="font-size:.7rem">${d.iv}</span></div>
+      <div class="crypto-row"><span class="crypto-key">Salt</span><span class="crypto-val" style="font-size:.7rem">${d.salt}</span></div>
+      <div class="crypto-row"><span class="crypto-key">Checksum</span><span class="crypto-val" style="font-size:.7rem">${(d.checksum||'').substring(0,24)}...</span></div>
+    </div>
+    <div style="font-size:.72rem;color:var(--tx3);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">AES Ciphertext (Base64 preview):</div>
+    <div class="value-cipher">${(d.encrypted_b64||'').substring(0,400)}${d.encrypted_b64&&d.encrypted_b64.length>400?'...':''}</div>`;
+  showModal('vfModal');
+}
+
+async function delFile(id) {
+  if (!confirm("Faylni o'chirishni tasdiqlaysizmi?")) return;
+  showProgress("O'chirilmoqda...");
+  const r = await apiFetch(`/files/${id}`, {method:'DELETE'});
+  hideProgress();
+  if (r && r.ok) { toast("O'chirildi",'success'); await loadFiles(); renderFiles(AF); }
+  else toast('Xatolik','error');
+}
+
+// ─── AUDIT ───
+
+async function loadAudit() {
+  showProgress('Yuklanmoqda...');
+  const r = await apiFetch('/audit/logs');
+  hideProgress();
+  if (!r || !r.ok) return;
+  const d = await r.json();
+  const el = document.getElementById('auList');
+  if (!d.logs?.length) {
+    el.innerHTML = '<div class="empty-state"><span class="empty-icon">📋</span><div class="empty-title">Audit log bo\'sh</div></div>';
+    return;
+  }
+  const auIcons = {
+    SECRET_CREATED:'🆕',SECRET_VIEWED:'👁',SECRET_UPDATED:'✏️',SECRET_DELETED:'🗑️',
+    LOGIN:'✅',LOGIN_FAILED:'❌',REGISTER:'📝',DECRYPT_FAILED:'⚠️',
+    FILE_UPLOADED:'📤',FILE_ACCESSED:'📂',FILE_DELETED:'🗑️',PROFILE_UPDATED:'👤'
+  };
+  el.innerHTML = d.logs.map(l => `
+    <div class="audit-row ${!l.success?'fail':''}">
+      <div class="audit-icon" style="background:${l.success?'rgba(15,186,129,.1)':'rgba(244,75,110,.1)'};color:${l.success?'var(--gr)':'var(--rs)'}">${auIcons[l.action]||'📋'}</div>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:.86rem">${AUDIT_LABELS[l.action]||l.action.replace(/_/g,' ')}</div>
+        <div style="color:var(--tx3);font-size:.73rem">${fmtDt(l.timestamp)} • IP: ${l.ip_address||'N/A'}${l.error_message?' • <span style="color:var(--rs)">'+esc(l.error_message)+'</span>':''}</div>
+      </div>
+      <span class="badge ${l.success?'badge-green':'badge-red'}">${l.success?'OK':'Xato'}</span>
+    </div>`).join('');
+}
+
+// ─── DASHBOARD ───
+
+async function loadDashboard() {
+  const r = await apiFetch('/dashboard/stats');
+  if (!r || !r.ok) { updateDashboard(); return; }
+  const d = await r.json();
+  const s = d.secrets || {};
+  const sec = d.security || {};
+  const f = d.files || {};
+
+  document.getElementById('dsTot').textContent = s.total||0;
+  document.getElementById('dsPwd').textContent = s.passwords||0;
+  document.getElementById('dsApi').textContent = s.api_keys||0;
+  document.getElementById('dsDb').textContent  = s.databases||0;
+  document.getElementById('dsFav').textContent = s.favorites||0;
+  document.getElementById('dsFl').textContent  = f.total||0;
+  document.getElementById('dbStrong').textContent = sec.strong||0;
+  document.getElementById('dbMedium').textContent = sec.medium||0;
+  document.getElementById('dbWeak').textContent   = sec.weak||0;
+
+  // Score circle
+  const totalPwds = (sec.strong||0) + (sec.medium||0) + (sec.weak||0);
+  const scoreVal  = totalPwds ? Math.round(((sec.strong||0)*100 + (sec.medium||0)*60) / totalPwds) : 0;
+  document.getElementById('secScoreNum').textContent = scoreVal;
+  const circle = document.getElementById('scoreFillCircle');
+  const circ   = 2 * Math.PI * 37;
+  circle.style.strokeDashoffset = circ - (circ * scoreVal / 100);
+  circle.style.stroke = scoreVal >= 70 ? 'var(--gr)' : scoreVal >= 40 ? 'var(--am)' : 'var(--rs)';
+
+  // Recent secrets
+  const rc = d.recent_secrets || [];
+  const re = document.getElementById('dbRecent');
+  if (!rc.length) {
+    re.innerHTML = '<div class="empty-state" style="padding:24px"><span class="empty-icon" style="font-size:1.8rem">🔒</span><div class="empty-title" style="font-size:.9rem">Hali hech narsa qo\'shilmagan</div></div>';
+  } else {
+    re.innerHTML = rc.map(s => {
+      const ti = TI[s.secret_type]||TI.other;
+      return `<div class="secret-row">
+        <div class="sicon" style="background:${ti.bg};color:${ti.cl}"><i class="bi bi-${ti.ic}"></i></div>
+        <div class="sinfo">
+          <div class="stitle">${esc(s.title)}</div>
+          <div class="smeta"><span class="badge ${ti.badge}">${ti.l}</span> • ${fmtDt(s.updated_at||s.created_at)}</div>
+        </div>
+        <button class="btn btn-ghost btn-icon btn-sm" onclick="viewSecret(${s.id})"><i class="bi bi-eye"></i></button>
+      </div>`;
+    }).join('');
+  }
+
+  // Recent logs
+  const logs = d.recent_logs || [];
+  const le = document.getElementById('dbLogs');
+  if (!logs.length) {
+    le.innerHTML = '<div style="text-align:center;padding:24px;color:var(--tx3);font-size:.84rem">Hali amallar yo\'q</div>';
+  } else {
+    const auIcons = {SECRET_CREATED:'🆕',SECRET_VIEWED:'👁',LOGIN:'✅',FILE_UPLOADED:'📤',REGISTER:'📝',LOGIN_FAILED:'❌'};
+    le.innerHTML = logs.map(l => `
+      <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--r-sm);margin-bottom:4px">
+        <span style="font-size:.9rem">${auIcons[l.action]||'📋'}</span>
+        <div style="flex:1">
+          <div style="font-size:.8rem;font-weight:600">${AUDIT_LABELS[l.action]||l.action}</div>
+          <div style="font-size:.7rem;color:var(--tx3)">${fmtDt(l.timestamp)}</div>
+        </div>
+        <span class="badge ${l.success?'badge-green':'badge-red'}" style="font-size:.65rem">${l.success?'OK':'Xato'}</span>
+      </div>`).join('');
+  }
+}
+
+function updateDashboard() {
+  const st = {password:0,api_key:0,database:0};
+  AS.forEach(s => { if (st[s.secret_type]!==undefined) st[s.secret_type]++; });
+  document.getElementById('dsTot').textContent = AS.length;
+  document.getElementById('dsPwd').textContent = st.password;
+  document.getElementById('dsApi').textContent = st.api_key;
+  document.getElementById('dsDb').textContent  = st.database;
+  document.getElementById('dsFav').textContent = AS.filter(s=>s.is_favorite).length;
+  document.getElementById('dsFl').textContent  = AF.length;
+}
+
+// ─── PROFILE ───
+
+function selectColor(el) {
+  selectedColor = el.dataset.color;
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('profileAvatar').style.background   = selectedColor;
+  document.getElementById('sidebarAvatar').style.background   = selectedColor;
+}
+
+async function saveProfile() {
+  const full_name = document.getElementById('profName').value.trim();
+  const r = await apiFetch('/auth/update-profile', {
+    method:'PUT', body:{full_name, avatar_color: selectedColor}
+  });
+  if (!r || !r.ok) { toast('Xato','error'); return; }
+  const d = await r.json();
+  CU = d.user;
+  updateUserUI();
+  toast('Profil saqlandi! ✅','success');
+}
+
+// ─── KEYBOARD SHORTCUTS ───
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey||e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('globalSearch')?.focus();
+  }
+  if (e.key === 'Escape') {
+    ['crModal','vsModal','mpModal','confirmModal','fdModal','vfModal'].forEach(hideModal);
+  }
+});
+
+// ─── DRAG & DROP ───
+
+document.addEventListener('DOMContentLoaded', () => {
+  const dz = document.getElementById('dropZone');
+  if (dz) {
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault(); dz.classList.remove('drag');
+      const f = e.dataTransfer.files[0];
+      if (f) { document.getElementById('fileInput').files = e.dataTransfer.files; onFileSelect(document.getElementById('fileInput')); }
+    });
+  }
+
+  // Enter keys
+  document.getElementById('lPwd')?.addEventListener('keypress',    e => e.key==='Enter' && doLogin());
+  document.getElementById('rPwd')?.addEventListener('keypress',    e => e.key==='Enter' && doRegister());
+  document.getElementById('mpInput')?.addEventListener('keypress', e => e.key==='Enter' && confirmMp());
+  document.getElementById('fdPwd')?.addEventListener('keypress',   e => e.key==='Enter' && confirmFd());
+  document.getElementById('confPwd')?.addEventListener('keypress', e => e.key==='Enter' && confirmDeleteAction());
+
+  // Theme init
+  const saved = localStorage.getItem('sc_theme') || 'dark';
+  setTheme(saved);
+
+  // Mobile menu button
+  if (window.innerWidth <= 900) {
+    document.getElementById('menuBtn').style.display = 'flex';
+  }
+
+  // Check auth
+  if (tok) initApp();
+});
+</script>
+</body>
+</html>

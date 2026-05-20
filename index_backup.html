@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureCloud — Maxfiy Ma'lumotlar Himoyasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — DARK / LIGHT THEMES
+═══════════════════════════════════════════ */
+:root {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --sidebar-w: 260px;
+  --topbar-h: 64px;
+  --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+  --bg:          #0a0f1e;
+  --bg2:         #0e1428;
+  --surface:     #111827;
+  --surface2:    #1a2236;
+  --surface3:    #1f2b3e;
+  --border:      rgba(255,255,255,0.07);
+  --border2:     rgba(255,255,255,0.12);
+  --text:        #f1f5f9;
+  --text2:       #94a3b8;
+  --text3:       #64748b;
+  --text-inv:    #0a0f1e;
+  --accent:      #3b82f6;
+  --accent2:     #6366f1;
+  --accent3:     #0ea5e9;
+  --accent-glow: rgba(59,130,246,0.25);
+  --green:       #10b981;
+  --amber:       #f59e0b;
+  --rose:        #f43f5e;
+  --purple:      #a855f7;
+  --cyan:        #06b6d4;
+  --card-bg:     #111827;
+  --card-border: rgba(255,255,255,0.07);
+  --input-bg:    #1a2236;
+  --modal-bg:    #111827;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 24px rgba(0,0,0,0.5);
+  --shadow-lg:   0 16px 64px rgba(0,0,0,0.6);
+  --glow-blue:   0 0 32px rgba(59,130,246,0.2);
+  --sidebar-bg:  #0d1425;
+  --topbar-bg:   rgba(10,15,30,0.85);
+  --scrollbar:   #1f2b3e;
+  --skeleton:    linear-gradient(90deg, #1a2236 0%, #243047 50%, #1a2236 100%);
+}
+
+/* LIGHT THEME */
+[data-theme="light"] {
+  --bg:          #f8faff;
+  --bg2:         #f0f4ff;
+  --surface:     #ffffff;
+  --surface2:    #f4f7ff;
+  --surface3:    #eef2fd;
+  --border:      rgba(0,0,0,0.07);
+  --border2:     rgba(0,0,0,0.12);
+  --text:        #0f172a;
+  --text2:       #475569;
+  --text3:       #94a3b8;
+  --text-inv:    #ffffff;
+  --accent:      #2563eb;
+  --accent2:     #4f46e5;
+  --accent3:     #0284c7;
+  --accent-glow: rgba(37,99,235,0.15);
+  --green:       #059669;
+  --amber:       #d97706;
+  --rose:        #e11d48;
+  --purple:      #9333ea;
+  --cyan:        #0891b2;
+  --card-bg:     #ffffff;
+  --card-border: rgba(0,0,0,0.07);
+  --input-bg:    #f4f7ff;
+  --modal-bg:    #ffffff;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:   0 4px 24px rgba(0,0,0,0.1);
+  --shadow-lg:   0 16px 64px rgba(0,0,0,0.15);
+  --glow-blue:   0 0 32px rgba(37,99,235,0.12);
+  --sidebar-bg:  #ffffff;
+  --topbar-bg:   rgba(248,250,255,0.9);
+  --scrollbar:   #e2e8f0;
+  --skeleton:    linear-gradient(90deg, #f0f4ff 0%, #e2e8f0 50%, #f0f4ff 100%);
+}
+
+/* ═══════ RESET + BASE ═══════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 99px; }
+::selection { background: var(--accent); color: white; }
+
+/* ═══════ AUTH PAGES ═══════ */
+.auth-root {
+  min-height: 100vh;
+  display: flex;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.auth-bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse 80% 80% at 20% 20%, rgba(59,130,246,0.1) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 60% at 80% 80%, rgba(99,102,241,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 40% at 50% 50%, rgba(14,165,233,0.04) 0%, transparent 70%);
+}
+.auth-bg-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.4;
+}
+.auth-left {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 60px;
+  position: relative; z-index: 1;
+}
+.auth-left-brand {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 64px;
+}
+.auth-logo-mark {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  box-shadow: var(--glow-blue);
+}
+.auth-brand-name { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+.auth-brand-name span { color: var(--accent); }
+.auth-hero-title {
+  font-size: 3.2rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
+  color: var(--text); max-width: 480px; margin-bottom: 20px;
+}
+.auth-hero-title .grad {
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.auth-hero-sub { font-size: 1.05rem; color: var(--text2); max-width: 400px; margin-bottom: 48px; line-height: 1.7; }
+.auth-features { display: flex; flex-direction: column; gap: 14px; }
+.auth-feat { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--text2); }
+.auth-feat-icon {
+  width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px;
+  background: var(--surface2); border: 1px solid var(--border); flex-shrink: 0;
+}
+.auth-right {
+  width: 480px; display: flex; align-items: center; justify-content: center;
+  padding: 40px; position: relative; z-index: 1;
+}
+.auth-card {
+  width: 100%; background: var(--surface);
+  border: 1px solid var(--border2); border-radius: var(--radius-xl);
+  padding: 44px 40px; box-shadow: var(--shadow-lg);
+  position: relative; overflow: hidden;
+}
+.auth-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--cyan));
+}
+.auth-card-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+.auth-card-sub { color: var(--text2); font-size: .88rem; margin-bottom: 32px; }
+.auth-tabs { display: flex; background: var(--surface2); border-radius: 10px; padding: 4px; gap: 2px; margin-bottom: 28px; }
+.auth-tab {
+  flex: 1; text-align: center; padding: 8px; border-radius: 8px; cursor: pointer;
+  font-weight: 600; font-size: .85rem; transition: var(--transition); color: var(--text3); border: none; background: none;
+}
+.auth-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+
+/* ═══════ FORM ELEMENTS ═══════ */
+.field { margin-bottom: 18px; }
+.field-label { display: block; font-size: .8rem; font-weight: 600; color: var(--text2); margin-bottom: 7px; letter-spacing: 0.02em; text-transform: uppercase; }
+.field-input-wrap { position: relative; }
+.field-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 15px; pointer-events: none; }
+.field-input {
+  width: 100%; background: var(--input-bg); border: 1.5px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 11px 12px 11px 38px;
+  color: var(--text); font-family: var(--font-sans); font-size: .9rem;
+  transition: var(--transition); outline: none;
+}
+.field-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: var(--surface); }
+.field-input.no-icon { padding-left: 12px; }
+.field-input::placeholder { color: var(--text3); }
+.field-suffix {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: var(--text3); cursor: pointer; padding: 4px 6px;
+  border-radius: 6px; transition: var(--transition); font-size: 15px;
+}
+.field-suffix:hover { color: var(--text); background: var(--surface3); }
+.field-input.has-suffix { padding-right: 40px; }
+.field-error { font-size: .78rem; color: var(--rose); margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+.field-hint { font-size: .78rem; color: var(--text3); margin-top: 5px; }
+.field-input.error { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(244,63,94,0.15); }
+select.field-input { cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; padding-right: 36px; }
+textarea.field-input { padding-top: 10px; padding-bottom: 10px; resize: vertical; min-height: 90px; }
+
+/* ═══════ BUTTONS ═══════ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-family: var(--font-sans); font-weight: 600; font-size: .88rem;
+  border: none; cursor: pointer; border-radius: var(--radius-sm);
+  transition: var(--transition); text-decoration: none; white-space: nowrap;
+  padding: 10px 20px; position: relative; overflow: hidden;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; box-shadow: 0 2px 12px var(--accent-glow);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px var(--accent-glow); filter: brightness(1.1); }
+.btn-primary:active { transform: translateY(0); }
+.btn-secondary { background: var(--surface2); color: var(--text); border: 1.5px solid var(--border2); }
+.btn-secondary:hover { background: var(--surface3); border-color: var(--border2); }
+.btn-ghost { background: transparent; color: var(--text2); }
+.btn-ghost:hover { background: var(--surface2); color: var(--text); }
+.btn-danger { background: rgba(244,63,94,0.12); color: var(--rose); border: 1.5px solid rgba(244,63,94,0.2); }
+.btn-danger:hover { background: rgba(244,63,94,0.2); }
+.btn-icon { padding: 8px; width: 34px; height: 34px; border-radius: var(--radius-sm); }
+.btn-sm { padding: 6px 14px; font-size: .82rem; }
+.btn-lg { padding: 13px 28px; font-size: .95rem; }
+.btn-full { width: 100%; }
+.btn-success { background: rgba(16,185,129,0.12); color: var(--green); border: 1.5px solid rgba(16,185,129,0.2); }
+.btn-success:hover { background: rgba(16,185,129,0.2); }
+
+/* ═══════ ALERT ═══════ */
+.alert { padding: 11px 14px; border-radius: var(--radius-sm); font-size: .86rem; display: flex; align-items: center; gap: 9px; margin-bottom: 18px; }
+.alert-error { background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.2); color: var(--rose); }
+.alert-success { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); color: var(--green); }
+.alert-info { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); color: var(--accent); }
+
+/* ═══════ APP LAYOUT ═══════ */
+.app-root { display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w); min-height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  position: fixed; left: 0; top: 0; bottom: 0;
+  display: flex; flex-direction: column;
+  z-index: 200; transition: transform 0.3s ease;
+}
+.sidebar-header {
+  padding: 20px 20px 16px; display: flex; align-items: center; gap: 11px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+  box-shadow: var(--glow-blue);
+}
+.sidebar-brand { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
+.sidebar-brand span { color: var(--accent); }
+.sidebar-nav { flex: 1; padding: 16px 10px; overflow-y: auto; }
+.nav-section-label {
+  font-size: .68rem; font-weight: 700; color: var(--text3); text-transform: uppercase;
+  letter-spacing: 0.1em; padding: 6px 10px 8px; margin-top: 8px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+  border-radius: var(--radius-sm); color: var(--text2); cursor: pointer;
+  transition: var(--transition); text-decoration: none; font-size: .88rem; font-weight: 500;
+  position: relative; margin-bottom: 1px;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: rgba(59,130,246,0.12); color: var(--accent); font-weight: 600; }
+.nav-item.active::before {
+  content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
+  width: 3px; border-radius: 0 3px 3px 0; background: var(--accent);
+}
+.nav-item i { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto; font-size: .68rem; font-weight: 700; padding: 2px 7px;
+  border-radius: 99px; background: rgba(59,130,246,0.15); color: var(--accent);
+}
+.sidebar-footer {
+  padding: 14px; border-top: 1px solid var(--border);
+}
+.sidebar-user {
+  display: flex; align-items: center; gap: 10px; padding: 10px;
+  border-radius: var(--radius-sm); cursor: pointer;
+  transition: var(--transition); position: relative;
+}
+.sidebar-user:hover { background: var(--surface2); }
+.user-avatar {
+  width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; font-size: .88rem;
+}
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: .85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-email { font-size: .72rem; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* TOPBAR */
+.topbar {
+  position: fixed; top: 0; left: var(--sidebar-w); right: 0; height: var(--topbar-h);
+  background: var(--topbar-bg); backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border); z-index: 100;
+  display: flex; align-items: center; padding: 0 28px; gap: 14px;
+}
+.topbar-search {
+  flex: 1; max-width: 380px; position: relative;
+}
+.topbar-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 14px; pointer-events: none; }
+.topbar-search-input {
+  width: 100%; background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 8px 12px 8px 36px; color: var(--text);
+  font-family: var(--font-sans); font-size: .86rem; outline: none; transition: var(--transition);
+}
+.topbar-search-input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-glow); }
+.topbar-search-input::placeholder { color: var(--text3); }
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.topbar-btn {
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm); background: none; border: none; cursor: pointer;
+  color: var(--text2); transition: var(--transition); position: relative;
+}
+.topbar-btn:hover { background: var(--surface2); color: var(--text); }
+.notif-dot {
+  position: absolute; top: 5px; right: 5px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--bg);
+}
+.theme-toggle {
+  width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--surface2);
+  border: 1.5px solid var(--border); cursor: pointer; display: flex;
+  align-items: center; justify-content: center; color: var(--text2);
+  transition: var(--transition); font-size: 16px;
+}
+.theme-toggle:hover { background: var(--surface3); color: var(--text); }
+.topbar-divider { width: 1px; height: 22px; background: var(--border); }
+
+/* MAIN */
+.main { margin-left: var(--sidebar-w); padding-top: var(--topbar-h); min-height: 100vh; }
+.page { padding: 28px; display: none; }
+.page.active { display: block; animation: pgIn 0.25s ease; }
+@keyframes pgIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.page-header { margin-bottom: 28px; }
+.page-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+.page-sub { font-size: .88rem; color: var(--text2); }
+
+/* ═══════ STAT CARDS ═══════ */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-md); padding: 20px;
+  position: relative; overflow: hidden; transition: var(--transition);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border2); }
+.stat-card-glow { position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; border-radius: 50%; opacity: 0.12; }
+.stat-card-icon {
+  width: 40px; height: 40px; border-radius: 10px; display: flex;
+  align-items: center; justify-content: center; font-size: 18px; margin-bottom: 14px;
+}
+.stat-val { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px; }
+.stat-lbl { font-size: .8rem; color: var(--text2); font-weight: 500; }
+.stat-trend { font-size: .75rem; margin-top: 8px; display: flex; align-items: center; gap: 4px; }
+.stat-trend.up { color: var(--green); }
+.stat-trend.neutral { color: var(--text3); }
+
+/* ═══════ CARD ═══════ */
+.card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-md); overflow: hidden;
+}
+.card-header {
+  padding: 18px 20px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.card-title { font-size: .95rem; font-weight: 700; }
+.card-body { padding: 20px; }
+.card-footer { padding: 14px 20px; border-top: 1px solid var(--border); }
+
+/* ═══════ TABLE ═══════ */
+.table-wrap { overflow-x: auto; }
+table.sc-table { width: 100%; border-collapse: collapse; }
+.sc-table th {
+  text-align: left; font-size: .72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text3); padding: 10px 14px;
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.sc-table td { padding: 13px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: .875rem; }
+.sc-table tr:last-child td { border-bottom: none; }
+.sc-table tbody tr { transition: var(--transition); }
+.sc-table tbody tr:hover { background: var(--surface2); }
+.sc-table .actions { display: flex; align-items: center; gap: 4px; }
+
+/* ═══════ BADGE ═══════ */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 99px; font-size: .72rem; font-weight: 700;
+}
+.badge-password { background: rgba(99,102,241,0.12); color: #818cf8; border: 1px solid rgba(99,102,241,0.2); }
+.badge-api { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.2); }
+.badge-database { background: rgba(245,158,11,0.1); color: #fbbf24; border: 1px solid rgba(245,158,11,0.2); }
+.badge-note { background: rgba(168,85,247,0.1); color: #c084fc; border: 1px solid rgba(168,85,247,0.2); }
+
+/* ═══════ SECRET ROW / LIST ═══════ */
+.secret-row {
+  display: flex; align-items: center; gap: 13px; padding: 13px 16px;
+  border-radius: var(--radius-sm); transition: var(--transition);
+  border: 1px solid transparent; cursor: default;
+}
+.secret-row:hover { background: var(--surface2); border-color: var(--border); }
+.secret-icon {
+  width: 38px; height: 38px; border-radius: 9px; display: flex;
+  align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+}
+.secret-info { flex: 1; min-width: 0; }
+.secret-title { font-weight: 600; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.secret-meta { font-size: .75rem; color: var(--text3); margin-top: 1px; }
+.secret-actions { display: flex; align-items: center; gap: 4px; opacity: 0; transition: var(--transition); }
+.secret-row:hover .secret-actions { opacity: 1; }
+
+/* ═══════ FILTER BAR ═══════ */
+.filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.filter-chip {
+  padding: 5px 13px; border-radius: 99px; font-size: .8rem; font-weight: 600;
+  cursor: pointer; border: 1.5px solid var(--border2); background: transparent;
+  color: var(--text2); transition: var(--transition);
+}
+.filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+.filter-chip.active { background: rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.4); color: var(--accent); }
+
+/* ═══════ MODAL ═══════ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 20px; opacity: 0; pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--modal-bg); border: 1px solid var(--border2);
+  border-radius: var(--radius-xl); padding: 32px;
+  width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(20px) scale(0.97); transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s;
+  opacity: 0;
+}
+.modal-overlay.show .modal-box { transform: translateY(0) scale(1); opacity: 1; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.modal-title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.modal-close { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--surface2); border: none; cursor: pointer; color: var(--text2); transition: var(--transition); }
+.modal-close:hover { background: var(--surface3); color: var(--text); }
+.modal-footer { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+.modal-sm .modal-box { max-width: 380px; }
+
+/* ═══════ CONFIRM MODAL ═══════ */
+.confirm-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; background: rgba(244,63,94,0.12); }
+.confirm-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.confirm-desc { font-size: .88rem; color: var(--text2); line-height: 1.6; }
+
+/* ═══════ VALUE DISPLAY ═══════ */
+.value-display {
+  font-family: var(--font-mono); font-size: .8rem;
+  background: var(--bg); border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 11px 14px;
+  word-break: break-all; position: relative; color: #4ade80;
+  line-height: 1.6;
+}
+.value-display .copy-btn {
+  position: absolute; top: 7px; right: 7px; background: var(--surface3);
+  border: none; padding: 4px 10px; border-radius: 6px; font-size: .72rem;
+  cursor: pointer; color: var(--text2); transition: var(--transition); font-family: var(--font-sans);
+}
+.value-display .copy-btn:hover { background: var(--accent); color: white; }
+.value-cipher { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px; font-family: var(--font-mono); font-size: .72rem; color: #f87171; word-break: break-all; max-height: 100px; overflow-y: auto; line-height: 1.5; }
+
+/* ═══════ TOAST ═══════ */
+.toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: var(--radius-sm);
+  font-size: .86rem; font-weight: 500; max-width: 320px;
+  pointer-events: all; animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: var(--shadow-md);
+}
+@keyframes toastIn { from { opacity:0; transform:translateX(100%) scale(0.9); } to { opacity:1; transform:translateX(0) scale(1); } }
+.toast-out { animation: toastOut 0.3s ease forwards; }
+@keyframes toastOut { to { opacity:0; transform:translateX(100%) scale(0.9); } }
+.toast-success { background: #0f2e1c; border: 1px solid rgba(16,185,129,0.3); color: #4ade80; }
+.toast-error { background: #2a0c14; border: 1px solid rgba(244,63,94,0.3); color: #fb7185; }
+.toast-info { background: #0c1e3a; border: 1px solid rgba(59,130,246,0.3); color: #60a5fa; }
+[data-theme="light"] .toast-success { background: #f0fdf4; border: 1px solid rgba(16,185,129,0.3); color: #065f46; }
+[data-theme="light"] .toast-error { background: #fff1f2; border: 1px solid rgba(244,63,94,0.3); color: #be123c; }
+[data-theme="light"] .toast-info { background: #eff6ff; border: 1px solid rgba(59,130,246,0.3); color: #1d4ed8; }
+
+/* ═══════ SKELETON ═══════ */
+.skeleton { background: var(--skeleton); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 6px; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.sk-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; }
+.sk-circle { width: 38px; height: 38px; border-radius: 9px; }
+.sk-line { height: 12px; border-radius: 6px; }
+
+/* ═══════ EMPTY STATE ═══════ */
+.empty-state { text-align: center; padding: 56px 24px; }
+.empty-icon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; background: var(--surface2); border: 1px solid var(--border); margin: 0 auto 18px; }
+.empty-title { font-size: 1rem; font-weight: 700; margin-bottom: 7px; }
+.empty-sub { font-size: .86rem; color: var(--text2); max-width: 280px; margin: 0 auto 22px; line-height: 1.6; }
+
+/* ═══════ PWD STRENGTH ═══════ */
+.pwd-strength { margin-top: 8px; }
+.pwd-strength-bar { height: 3px; border-radius: 99px; background: var(--border); overflow: hidden; display: flex; gap: 3px; }
+.pwd-strength-seg { flex: 1; height: 100%; border-radius: 99px; background: var(--border); transition: var(--transition); }
+.pwd-strength-text { font-size: .72rem; margin-top: 5px; }
+
+/* ═══════ THEME TOGGLE PILL ═══════ */
+.theme-pill {
+  display: flex; align-items: center; gap: 2px;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 3px;
+}
+.theme-option {
+  padding: 5px 12px; border-radius: 7px; font-size: .8rem; font-weight: 600;
+  cursor: pointer; transition: var(--transition); color: var(--text3);
+  display: flex; align-items: center; gap: 5px; border: none; background: none;
+}
+.theme-option.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+
+/* ═══════ SECURITY SCORE CARD ═══════ */
+.security-score { text-align: center; padding: 24px; }
+.score-ring { width: 90px; height: 90px; margin: 0 auto 14px; position: relative; }
+.score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+.score-ring-fill { fill: none; stroke: var(--green); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+.score-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; }
+.score-label { font-size: .78rem; color: var(--text2); }
+
+/* ═══════ TAG INPUT ═══════ */
+.tag-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.tag { padding: 3px 10px; background: rgba(59,130,246,0.1); color: var(--accent); border-radius: 99px; font-size: .75rem; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(59,130,246,0.2); }
+.tag-remove { cursor: pointer; opacity: 0.6; } .tag-remove:hover { opacity: 1; }
+
+/* ═══════ DROPDOWN ═══════ */
+.dropdown { position: relative; }
+.dropdown-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; min-width: 180px;
+  background: var(--modal-bg); border: 1px solid var(--border2);
+  border-radius: var(--radius-md); padding: 6px; box-shadow: var(--shadow-md);
+  z-index: 500; opacity: 0; pointer-events: none; transform: translateY(-8px);
+  transition: var(--transition);
+}
+.dropdown.open .dropdown-menu { opacity: 1; pointer-events: all; transform: translateY(0); }
+.dropdown-item {
+  display: flex; align-items: center; gap: 9px; padding: 9px 12px;
+  border-radius: var(--radius-sm); cursor: pointer; font-size: .86rem;
+  color: var(--text2); transition: var(--transition);
+}
+.dropdown-item:hover { background: var(--surface2); color: var(--text); }
+.dropdown-item.danger { color: var(--rose); }
+.dropdown-divider { height: 1px; background: var(--border); margin: 5px 0; }
+
+/* ═══════ GRID LAYOUTS ═══════ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+/* ═══════ DB CONN STRING ═══════ */
+.conn-string { font-family: var(--font-mono); font-size: .72rem; background: var(--bg2); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--accent3); word-break: break-all; }
+
+/* ═══════ TABS ═══════ */
+.tabs { display: flex; gap: 0; background: var(--surface2); border-radius: var(--radius-sm); padding: 3px; margin-bottom: 22px; }
+.tab-btn { flex: 1; text-align: center; padding: 8px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: .84rem; transition: var(--transition); border: none; background: none; color: var(--text3); }
+.tab-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+
+/* ═══════ DRAG UPLOAD ═══════ */
+.upload-zone {
+  border: 2px dashed var(--border2); border-radius: var(--radius-md);
+  padding: 40px; text-align: center; cursor: pointer;
+  background: var(--surface2); transition: var(--transition);
+}
+.upload-zone:hover, .upload-zone.drag { border-color: var(--accent); background: rgba(59,130,246,0.05); }
+.upload-zone-icon { font-size: 2.5rem; margin-bottom: 10px; color: var(--text3); }
+
+/* ═══════ SEPARATOR ═══════ */
+.sep { height: 1px; background: var(--border); margin: 18px 0; }
+
+/* ═══════ PROFILE SETTINGS ═══════ */
+.settings-grid { display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
+.settings-nav { display: flex; flex-direction: column; gap: 2px; }
+.settings-nav-item { padding: 10px 14px; border-radius: var(--radius-sm); cursor: pointer; font-size: .88rem; font-weight: 500; color: var(--text2); transition: var(--transition); display: flex; align-items: center; gap: 9px; }
+.settings-nav-item:hover { background: var(--surface2); color: var(--text); }
+.settings-nav-item.active { background: rgba(59,130,246,0.1); color: var(--accent); }
+.settings-section { display: none; }
+.settings-section.active { display: block; }
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .auth-left { display: none; }
+  .auth-right { width: 100%; }
+  .settings-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-260px); }
+  .sidebar.open { transform: translateX(0); width: 260px; }
+  .topbar { left: 0; }
+  .main { margin-left: 0; }
+  .page { padding: 18px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .auth-hero-title { font-size: 2.2rem; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .page { padding: 14px; }
+  .auth-right { padding: 20px; }
+  .auth-card { padding: 28px 22px; }
+}
+
+/* ═══════ UTILS ═══════ */
+.hidden { display: none !important; }
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-2 { gap: 8px; } .gap-3 { gap: 12px; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 18px; }
+.mb-4 { margin-bottom: 18px; }
+.fw-600 { font-weight: 600; } .fw-700 { font-weight: 700; }
+.text-sm { font-size: .82rem; }
+.text-muted { color: var(--text2); }
+.text-xs { font-size: .75rem; }
+.truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-full { width: 100%; }
+</style>
+</head>
+<body>
+<!-- ═══════════════════════ AUTH ═══════════════════════ -->
+<div id="authSection">
+<!-- LOGIN -->
+<div id="loginScreen" class="auth-root">
+  <div class="auth-bg"><div class="auth-bg-grid"></div></div>
+  <div class="auth-left">
+    <div class="auth-left-brand">
+      <div class="auth-logo-mark">🛡️</div>
+      <div class="auth-brand-name">Secure<span>Cloud</span></div>
+    </div>
+    <h1 class="auth-hero-title">Maxfiy <span class="grad">Ma'lumotlar</span> Himoyasi</h1>
+    <p class="auth-hero-sub">Bulutli texnologiyalarda AES-256 shifrlash bilan foydalanuvchi parollari, API kalitlar va ma'lumotlar bazasi ma'lumotlarini xavfsiz saqlang.</p>
+    <div class="auth-features">
+      <div class="auth-feat"><div class="auth-feat-icon">🔐</div><span>AES-256-CBC + PBKDF2 shifrlash</span></div>
+      <div class="auth-feat"><div class="auth-feat-icon">⚡</div><span>API kalitlar va tokenlar boshqaruvi</span></div>
+      <div class="auth-feat"><div class="auth-feat-icon">🗄️</div><span>Ma'lumotlar bazasi credentials himoyasi</span></div>
+      <div class="auth-feat"><div class="auth-feat-icon">📋</div><span>To'liq audit log va monitoring</span></div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="showAuthTab('login')">Kirish</button>
+        <button class="auth-tab" id="tabReg" onclick="showAuthTab('reg')">Ro'yxatdan o'tish</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="auth-card-title">Xush kelibsiz</div>
+        <div class="auth-card-sub">Hisobingizga kiring</div>
+        <div id="loginAlert" class="alert alert-error hidden"></div>
+        <div class="field">
+          <label class="field-label">Email manzil</label>
+          <div class="field-input-wrap">
+            <i class="bi bi-envelope field-icon"></i>
+            <input type="email" id="lEmail" class="field-input" placeholder="email@domain.com">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Parol</label>
+          <div class="field-input-wrap">
+            <i class="bi bi-lock field-icon"></i>
+            <input type="password" id="lPwd" class="field-input has-suffix" placeholder="Parolni kiriting">
+            <button class="field-suffix" onclick="togglePwd('lPwd',this)"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg mt-3" onclick="doLogin()">
+          <i class="bi bi-box-arrow-in-right"></i> Kirish
+        </button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="regForm" class="hidden">
+        <div class="auth-card-title">Hisob yaratish</div>
+        <div class="auth-card-sub">Bepul ro'yxatdan o'ting</div>
+        <div id="regAlert" class="hidden"></div>
+        <div class="field">
+          <label class="field-label">To'liq ism</label>
+          <div class="field-input-wrap">
+            <i class="bi bi-person field-icon"></i>
+            <input type="text" id="rName" class="field-input" placeholder="Ism Familiya">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Email manzil</label>
+          <div class="field-input-wrap">
+            <i class="bi bi-envelope field-icon"></i>
+            <input type="email" id="rEmail" class="field-input" placeholder="email@domain.com">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Parol</label>
+          <div class="field-input-wrap">
+            <i class="bi bi-lock field-icon"></i>
+            <input type="password" id="rPwd" class="field-input has-suffix" placeholder="Kamida 6 belgi" oninput="checkStrength(this.value)">
+            <button class="field-suffix" onclick="togglePwd('rPwd',this)"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="pwd-strength" id="regPwdStr" style="display:none">
+            <div class="pwd-strength-bar"><div class="pwd-strength-seg" id="ps1"></div><div class="pwd-strength-seg" id="ps2"></div><div class="pwd-strength-seg" id="ps3"></div><div class="pwd-strength-seg" id="ps4"></div></div>
+            <div class="pwd-strength-text" id="psText"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Parolni tasdiqlang</label>
+          <div class="field-input-wrap">
+            <i class="bi bi-lock-fill field-icon"></i>
+            <input type="password" id="rPwd2" class="field-input" placeholder="Qayta kiriting">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg mt-3" onclick="doRegister()">
+          <i class="bi bi-person-check"></i> Ro'yxatdan o'tish
+        </button>
+      </div>
+
+      <div class="sep"></div>
+      <div style="text-align:center" class="text-xs text-muted">🔒 Ma'lumotlaringiz AES-256 bilan himoyalangan</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════ APP ═══════════════════════ -->
+<div id="appSection" class="hidden">
+<div class="app-root">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">🛡️</div>
+    <div><div class="sidebar-brand">Secure<span>Cloud</span></div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Asosiy</div>
+    <a class="nav-item active" id="ni-db" onclick="showPage('db')"><i class="bi bi-speedometer2"></i>Dashboard</a>
+
+    <div class="nav-section-label">Maxfiy Ma'lumotlar</div>
+    <a class="nav-item" id="ni-sec" onclick="showPage('sec')"><i class="bi bi-shield-lock"></i>Barcha sirlar<span class="nav-badge" id="nbSec">0</span></a>
+    <a class="nav-item" id="ni-pwd" onclick="showPage('pwd')"><i class="bi bi-key"></i>Parollar</a>
+    <a class="nav-item" id="ni-api" onclick="showPage('api')"><i class="bi bi-code-slash"></i>API Kalitlar</a>
+    <a class="nav-item" id="ni-dbs" onclick="showPage('dbs')"><i class="bi bi-database-lock"></i>Ma'lumotlar bazasi</a>
+
+    <div class="nav-section-label">Fayllar</div>
+    <a class="nav-item" id="ni-fl" onclick="showPage('fl')"><i class="bi bi-folder-lock"></i>Shifrlangan fayllar</a>
+    <a class="nav-item" id="ni-up" onclick="showPage('up')"><i class="bi bi-cloud-upload"></i>Fayl yuklash</a>
+
+    <div class="nav-section-label">Tizim</div>
+    <a class="nav-item" id="ni-au" onclick="showPage('au')"><i class="bi bi-journal-text"></i>Audit log</a>
+    <a class="nav-item" id="ni-st" onclick="showPage('st')"><i class="bi bi-gear"></i>Sozlamalar</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user dropdown" id="userDropdown" onclick="toggleDropdown('userDropdown')">
+      <div class="user-avatar" id="sbAv">U</div>
+      <div class="user-info">
+        <div class="user-name" id="sbNm">Foydalanuvchi</div>
+        <div class="user-email" id="sbEm">email@email.com</div>
+      </div>
+      <i class="bi bi-chevron-up" style="font-size:11px;color:var(--text3)"></i>
+      <div class="dropdown-menu" style="bottom:calc(100% + 8px);top:auto">
+        <div class="dropdown-item" onclick="showPage('st')"><i class="bi bi-gear"></i>Sozlamalar</div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item danger" onclick="doLogout()"><i class="bi bi-box-arrow-right"></i>Chiqish</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <button class="topbar-btn" id="menuBtn" onclick="toggleSidebar()" style="display:none">
+    <i class="bi bi-list" style="font-size:20px"></i>
+  </button>
+  <div class="topbar-search">
+    <i class="bi bi-search topbar-search-icon"></i>
+    <input type="text" class="topbar-search-input" id="globalSearch" placeholder="Qidirish... (Ctrl+K)" oninput="onGlobalSearch()">
+  </div>
+  <div class="topbar-actions">
+    <div class="theme-pill">
+      <button class="theme-option" id="tpDark" onclick="setTheme('dark')"><i class="bi bi-moon-stars-fill"></i>Dark</button>
+      <button class="theme-option active" id="tpLight" onclick="setTheme('light')"><i class="bi bi-sun-fill"></i>Light</button>
+    </div>
+    <div class="topbar-divider"></div>
+    <button class="topbar-btn" onclick="showNotifPanel()">
+      <i class="bi bi-bell" style="font-size:16px"></i>
+      <span class="notif-dot"></span>
+    </button>
+    <div class="dropdown" id="topUserDrop">
+      <button class="topbar-btn" onclick="toggleDropdown('topUserDrop')">
+        <div class="user-avatar" id="topAv" style="width:30px;height:30px;border-radius:8px;font-size:.8rem">U</div>
+      </button>
+      <div class="dropdown-menu">
+        <div class="dropdown-item"><i class="bi bi-person"></i><span id="topNm">Foydalanuvchi</span></div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item" onclick="showPage('st')"><i class="bi bi-gear"></i>Sozlamalar</div>
+        <div class="dropdown-item danger" onclick="doLogout()"><i class="bi bi-box-arrow-right"></i>Chiqish</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MAIN CONTENT ═══════ -->
+<div class="main">
+
+<!-- DASHBOARD -->
+<div class="page active" id="pg-db">
+  <div class="page-header">
+    <div class="page-title">Dashboard 👋</div>
+    <div class="page-sub" id="dbGreet">Xush kelibsiz! Barcha maxfiy ma'lumotlaringiz himoyalangan.</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-card-glow" style="background:#6366f1"></div>
+      <div class="stat-card-icon" style="background:rgba(99,102,241,0.12);color:#818cf8"><i class="bi bi-key-fill"></i></div>
+      <div class="stat-val" id="dsPwd">0</div>
+      <div class="stat-lbl">Parollar</div>
+      <div class="stat-trend neutral"><i class="bi bi-shield-check"></i> AES-256 shifrlangan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-glow" style="background:#10b981"></div>
+      <div class="stat-card-icon" style="background:rgba(16,185,129,0.12);color:#34d399"><i class="bi bi-code-slash"></i></div>
+      <div class="stat-val" id="dsApi">0</div>
+      <div class="stat-lbl">API Kalitlar</div>
+      <div class="stat-trend neutral"><i class="bi bi-shield-check"></i> Xavfsiz saqlangan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-glow" style="background:#f59e0b"></div>
+      <div class="stat-card-icon" style="background:rgba(245,158,11,0.12);color:#fbbf24"><i class="bi bi-database-fill"></i></div>
+      <div class="stat-val" id="dsDb">0</div>
+      <div class="stat-lbl">DB Credentials</div>
+      <div class="stat-trend neutral"><i class="bi bi-shield-check"></i> Himoyalangan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-glow" style="background:#06b6d4"></div>
+      <div class="stat-card-icon" style="background:rgba(6,182,212,0.12);color:#22d3ee"><i class="bi bi-folder-lock-fill"></i></div>
+      <div class="stat-val" id="dsFl">0</div>
+      <div class="stat-lbl">Shifrlangan fayllar</div>
+      <div class="stat-trend neutral"><i class="bi bi-shield-check"></i> End-to-end</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap:20px">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="bi bi-clock-history" style="color:var(--accent)"></i> So'nggi qo'shilganlar</div>
+        <button class="btn btn-ghost btn-sm" onclick="showPage('sec')">Barchasi →</button>
+      </div>
+      <div class="card-body">
+        <div id="dbRecent"><div id="dbSkel">
+          <div class="sk-row"><div class="skeleton sk-circle"></div><div style="flex:1"><div class="skeleton sk-line" style="width:60%;margin-bottom:7px"></div><div class="skeleton sk-line" style="width:40%"></div></div></div>
+          <div class="sk-row"><div class="skeleton sk-circle"></div><div style="flex:1"><div class="skeleton sk-line" style="width:70%;margin-bottom:7px"></div><div class="skeleton sk-line" style="width:45%"></div></div></div>
+          <div class="sk-row"><div class="skeleton sk-circle"></div><div style="flex:1"><div class="skeleton sk-line" style="width:55%;margin-bottom:7px"></div><div class="skeleton sk-line" style="width:35%"></div></div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title"><i class="bi bi-shield-fill-check" style="color:var(--green)"></i> Xavfsizlik holati</div></div>
+      <div class="card-body">
+        <div class="security-score">
+          <div class="score-ring">
+            <svg viewBox="0 0 100 100"><circle class="score-ring-bg" cx="50" cy="50" r="40"></circle><circle class="score-ring-fill" id="scoreRing" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="25"></circle></svg>
+            <div class="score-num" id="scoreNum">90%</div>
+          </div>
+          <div class="score-label" style="font-weight:600;font-size:.9rem;margin-bottom:4px">Juda yaxshi</div>
+          <div class="score-label">Tizim xavfsizligi baholovi</div>
+        </div>
+        <div class="sep"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="flex" style="align-items:center;gap:9px;font-size:.83rem"><i class="bi bi-check-circle-fill" style="color:var(--green)"></i> AES-256-CBC shifrlash</div>
+          <div class="flex" style="align-items:center;gap:9px;font-size:.83rem"><i class="bi bi-check-circle-fill" style="color:var(--green)"></i> PBKDF2-HMAC-SHA256 (100K iter)</div>
+          <div class="flex" style="align-items:center;gap:9px;font-size:.83rem"><i class="bi bi-check-circle-fill" style="color:var(--green)"></i> BCrypt parol xeshlash</div>
+          <div class="flex" style="align-items:center;gap:9px;font-size:.83rem"><i class="bi bi-check-circle-fill" style="color:var(--green)"></i> JWT autentifikatsiya (2 soat)</div>
+          <div class="flex" style="align-items:center;gap:9px;font-size:.83rem"><i class="bi bi-check-circle-fill" style="color:var(--green)"></i> SHA-256 yaxlitlik tekshiruvi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECRETS -->
+<div class="page" id="pg-sec">
+  <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div><div class="page-title">Barcha Sirlar 🔒</div><div class="page-sub">AES-256 shifrlangan maxfiy ma'lumotlar</div></div>
+    <button class="btn btn-primary" onclick="openCreate()"><i class="bi bi-plus-lg"></i> Yangi qo'shish</button>
+  </div>
+  <div class="card">
+    <div class="card-header" style="flex-wrap:wrap;gap:10px">
+      <div class="filter-bar" style="margin:0">
+        <button class="filter-chip active" id="fc-all" onclick="ftType('all')">Barchasi</button>
+        <button class="filter-chip" id="fc-password" onclick="ftType('password')"><i class="bi bi-key"></i> Parol</button>
+        <button class="filter-chip" id="fc-api_key" onclick="ftType('api_key')"><i class="bi bi-code-slash"></i> API</button>
+        <button class="filter-chip" id="fc-database" onclick="ftType('database')"><i class="bi bi-database"></i> DB</button>
+        <button class="filter-chip" id="fc-note" onclick="ftType('note')"><i class="bi bi-file-text"></i> Eslatma</button>
+        <button class="filter-chip" id="fc-fav" onclick="ftFav()"><i class="bi bi-star-fill" style="color:var(--amber)"></i> Sevimli</button>
+      </div>
+      <div style="margin-left:auto"><button class="btn btn-primary btn-sm" onclick="openCreate()"><i class="bi bi-plus"></i> Qo'shish</button></div>
+    </div>
+    <div class="card-body" style="padding:12px 16px">
+      <div id="secList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PASSWORDS -->
+<div class="page" id="pg-pwd">
+  <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+    <div><div class="page-title"><i class="bi bi-key" style="color:#818cf8"></i> Parollar</div><div class="page-sub">Saqlangan foydalanuvchi parollari</div></div>
+    <button class="btn btn-primary" onclick="openCreate('password')"><i class="bi bi-plus-lg"></i> Yangi parol</button>
+  </div>
+  <div class="card"><div class="card-body" style="padding:12px 16px"><div id="pwdList"></div></div></div>
+</div>
+
+<!-- API KEYS -->
+<div class="page" id="pg-api">
+  <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+    <div><div class="page-title"><i class="bi bi-code-slash" style="color:#34d399"></i> API Kalitlar</div><div class="page-sub">Xizmat API tokenlari va kalitlar</div></div>
+    <button class="btn btn-primary" onclick="openCreate('api_key')"><i class="bi bi-plus-lg"></i> Yangi API kalit</button>
+  </div>
+  <div class="card"><div class="card-body" style="padding:12px 16px"><div id="apiList"></div></div></div>
+</div>
+
+<!-- DATABASES -->
+<div class="page" id="pg-dbs">
+  <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+    <div><div class="page-title"><i class="bi bi-database-lock" style="color:#fbbf24"></i> Ma'lumotlar Bazasi</div><div class="page-sub">DB ulanish ma'lumotlari (credentials)</div></div>
+    <button class="btn btn-primary" onclick="openCreate('database')"><i class="bi bi-plus-lg"></i> Yangi DB</button>
+  </div>
+  <div class="card"><div class="card-body" style="padding:12px 16px"><div id="dbsList"></div></div></div>
+</div>
+
+<!-- FILES -->
+<div class="page" id="pg-fl">
+  <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+    <div><div class="page-title">Shifrlangan Fayllar 📁</div><div class="page-sub">AES-256 bilan shifrlangan fayllar</div></div>
+    <button class="btn btn-primary" onclick="showPage('up')"><i class="bi bi-plus-lg"></i> Fayl yuklash</button>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="topbar-search" style="max-width:300px">
+        <i class="bi bi-search topbar-search-icon"></i>
+        <input type="text" class="topbar-search-input" id="fileSearch" placeholder="Fayl qidirish..." oninput="filterFiles()">
+      </div>
+    </div>
+    <div class="card-body" style="padding:12px 16px"><div id="flList"></div></div>
+  </div>
+</div>
+
+<!-- UPLOAD -->
+<div class="page" id="pg-up">
+  <div class="page-header"><div class="page-title">Fayl Yuklash ☁️</div><div class="page-sub">Faylni shifrlang va xavfsiz saqlang</div></div>
+  <div class="card" style="max-width:640px">
+    <div class="card-header"><div class="card-title">Fayl yuklash</div></div>
+    <div class="card-body">
+      <div class="tabs"><button class="tab-btn active" id="utFile" onclick="uTab('file')">📁 Fayl</button><button class="tab-btn" id="utText" onclick="uTab('text')">📝 Matn</button></div>
+      <div id="uFileTab">
+        <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+          <div class="upload-zone-icon">☁️</div>
+          <div style="font-weight:600;margin-bottom:4px">Faylni bu yerga tashlang yoki bosing</div>
+          <div class="text-muted text-sm">TXT, PDF, DOCX, JPG, PNG — max 10MB</div>
+        </div>
+        <input type="file" id="fileInput" class="hidden" onchange="onFileSelect(this)">
+        <div id="filePreview" class="hidden mt-3">
+          <div class="alert alert-info"><i class="bi bi-file-earmark-check"></i><span id="fpName">fayl</span><span id="fpSize" style="margin-left:auto;font-size:.75rem;opacity:.7"></span></div>
+        </div>
+        <div class="field mt-3"><label class="field-label">Tavsif</label><input type="text" id="upDesc" class="field-input no-icon" placeholder="Ixtiyoriy"></div>
+        <div class="field"><label class="field-label">🔑 Shifrlash paroli <span style="color:var(--rose)">*</span></label>
+          <div class="field-input-wrap"><i class="bi bi-lock field-icon"></i>
+            <input type="password" id="upPwd" class="field-input has-suffix" placeholder="Bu parol faylni ochish uchun kerak">
+            <button class="field-suffix" onclick="togglePwd('upPwd',this)"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="field-hint"><i class="bi bi-exclamation-triangle" style="color:var(--amber)"></i> Parolni unutmang — tiklash mumkin emas!</div>
+        </div>
+        <button class="btn btn-primary" onclick="uploadFile()"><i class="bi bi-cloud-upload"></i> Shifrlash va yuklash</button>
+        <div id="upProgress" class="hidden mt-3" style="height:4px;border-radius:99px;background:var(--border);overflow:hidden"><div style="height:100%;width:60%;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:shimmer 1.5s infinite;background-size:200% 100%"></div></div>
+      </div>
+      <div id="uTextTab" class="hidden">
+        <div class="field"><label class="field-label">Fayl nomi</label><input type="text" id="upTxtName" class="field-input no-icon" value="maxfiy_matn.txt"></div>
+        <div class="field"><label class="field-label">Maxfiy matn</label><textarea id="upTxtContent" class="field-input no-icon" rows="7" placeholder="Maxfiy matningizni kiriting..."></textarea></div>
+        <div class="field"><label class="field-label">🔑 Shifrlash paroli <span style="color:var(--rose)">*</span></label>
+          <div class="field-input-wrap"><i class="bi bi-lock field-icon"></i>
+            <input type="password" id="upTxtPwd" class="field-input has-suffix">
+            <button class="field-suffix" onclick="togglePwd('upTxtPwd',this)"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="uploadText()"><i class="bi bi-lock"></i> Shifrlash va saqlash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUDIT -->
+<div class="page" id="pg-au">
+  <div class="page-header"><div class="page-title">Audit Log 📋</div><div class="page-sub">Barcha amallar tarixi</div></div>
+  <div class="card"><div class="card-body" style="padding:12px 16px"><div id="auList"></div></div></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="pg-st">
+  <div class="page-header"><div class="page-title">Sozlamalar ⚙️</div><div class="page-sub">Profil va tizim sozlamalari</div></div>
+  <div class="grid-2" style="gap:20px">
+    <div class="card">
+      <div class="card-header"><div class="card-title"><i class="bi bi-person" style="color:var(--accent)"></i> Profil ma'lumotlari</div></div>
+      <div class="card-body">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding:16px;background:var(--surface2);border-radius:var(--radius-sm)">
+          <div class="user-avatar" id="stAvatar" style="width:56px;height:56px;border-radius:14px;font-size:1.4rem">U</div>
+          <div><div style="font-weight:700;font-size:1.05rem" id="stName">Foydalanuvchi</div><div class="text-muted text-sm" id="stEmail">email</div></div>
+        </div>
+        <div class="field"><label class="field-label">To'liq ism</label><div class="field-input-wrap"><i class="bi bi-person field-icon"></i><input type="text" id="stNameIn" class="field-input" placeholder="Ism Familiya"></div></div>
+        <div class="field"><label class="field-label">Email manzil</label><div class="field-input-wrap"><i class="bi bi-envelope field-icon"></i><input type="email" id="stEmailIn" class="field-input" placeholder="email@domain.com" disabled style="opacity:.6"></div></div>
+        <button class="btn btn-primary" onclick="saveProfile()"><i class="bi bi-check-lg"></i> Saqlash</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title"><i class="bi bi-palette" style="color:var(--purple)"></i> Mavzu sozlamalari</div></div>
+      <div class="card-body">
+        <div style="margin-bottom:20px">
+          <div style="font-weight:600;margin-bottom:10px;font-size:.88rem">Rangli mavzu</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="theme-card" id="thDark" onclick="setTheme('dark')" style="padding:16px;border-radius:var(--radius-sm);background:#0a0f1e;border:2px solid var(--accent);cursor:pointer;transition:var(--transition)">
+              <div style="font-size:1.2rem;margin-bottom:6px">🌙</div>
+              <div style="color:#f1f5f9;font-weight:600;font-size:.88rem">Dark</div>
+              <div style="color:#94a3b8;font-size:.75rem">Tungi rejim</div>
+            </div>
+            <div class="theme-card" id="thLight" onclick="setTheme('light')" style="padding:16px;border-radius:var(--radius-sm);background:#f8faff;border:2px solid transparent;cursor:pointer;transition:var(--transition)">
+              <div style="font-size:1.2rem;margin-bottom:6px">☀️</div>
+              <div style="color:#0f172a;font-weight:600;font-size:.88rem">Light</div>
+              <div style="color:#475569;font-size:.75rem">Kunduzgi rejim</div>
+            </div>
+          </div>
+        </div>
+        <div class="sep"></div>
+        <div style="font-weight:600;margin-bottom:10px;font-size:.88rem">Shifrlash ma'lumotlari</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;font-size:.83rem"><span class="text-muted">Algoritm</span><span class="fw-600">AES-256-CBC</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.83rem"><span class="text-muted">Kalit hosil</span><span class="fw-600">PBKDF2-HMAC-SHA256</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.83rem"><span class="text-muted">Iteratsiyalar</span><span class="fw-600">100,000</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.83rem"><span class="text-muted">Parol xesh</span><span class="fw-600">BCrypt</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app-root -->
+</div><!-- /appSection -->
+
+<!-- ═══════ MODALS ═══════ -->
+
+<!-- CREATE/EDIT SECRET -->
+<div class="modal-overlay" id="crModal">
+<div class="modal-box">
+  <div class="modal-header">
+    <div class="modal-title" id="crTitle"><i class="bi bi-shield-plus" style="color:var(--accent)"></i>Yangi sir qo'shish</div>
+    <button class="modal-close" onclick="closeCr()"><i class="bi bi-x"></i></button>
+  </div>
+  <div class="field"><label class="field-label">Sir turi <span style="color:var(--rose)">*</span></label>
+    <select id="cType" class="field-input no-icon" onchange="onTypeChange()">
+      <option value="password">🔑 Foydalanuvchi paroli</option>
+      <option value="api_key">⚡ API Kalit</option>
+      <option value="database">🗄️ Ma'lumotlar bazasi</option>
+      <option value="note">📝 Eslatma</option>
+      <option value="other">📦 Boshqa</option>
+    </select>
+  </div>
+  <div class="field"><label class="field-label">Nom <span style="color:var(--rose)">*</span></label>
+    <div class="field-input-wrap"><i class="bi bi-tag field-icon"></i><input type="text" id="cTitle" class="field-input" placeholder="masalan: Gmail paroli, AWS API..."></div>
+  </div>
+  <!-- PASSWORD -->
+  <div id="fPwd">
+    <div class="field"><label class="field-label">Foydalanuvchi / Email</label><div class="field-input-wrap"><i class="bi bi-person field-icon"></i><input type="text" id="cUser" class="field-input" placeholder="username@example.com"></div></div>
+    <div class="field"><label class="field-label">Parol <span style="color:var(--rose)">*</span></label>
+      <div class="field-input-wrap"><i class="bi bi-lock field-icon"></i>
+        <input type="password" id="cVal" class="field-input has-suffix" placeholder="Parolni kiriting" oninput="checkStrength(this.value,'cStrBar','cStrTxt')">
+        <button class="field-suffix" onclick="togglePwd('cVal',this)"><i class="bi bi-eye"></i></button>
+        <button class="field-suffix" style="right:36px" onclick="genPwd()" title="Avtomatik yaratish"><i class="bi bi-shuffle"></i></button>
+      </div>
+      <div class="pwd-strength" id="cPwdStr" style="display:none"><div class="pwd-strength-bar"><div class="pwd-strength-seg" id="cStrBar1"></div><div class="pwd-strength-seg" id="cStrBar2"></div><div class="pwd-strength-seg" id="cStrBar3"></div><div class="pwd-strength-seg" id="cStrBar4"></div></div><div class="pwd-strength-text" id="cStrTxt"></div></div>
+    </div>
+    <div class="field"><label class="field-label">Veb-sayt URL</label><div class="field-input-wrap"><i class="bi bi-globe field-icon"></i><input type="text" id="cUrl" class="field-input" placeholder="https://example.com"></div></div>
+  </div>
+  <!-- API -->
+  <div id="fApi" class="hidden">
+    <div class="field"><label class="field-label">API Kalit <span style="color:var(--rose)">*</span></label>
+      <div class="field-input-wrap"><i class="bi bi-key field-icon"></i>
+        <input type="text" id="cApiVal" class="field-input has-suffix" placeholder="API kalitini kiriting">
+        <button class="field-suffix" onclick="genApi()" title="Avtomatik yaratish"><i class="bi bi-shuffle"></i></button>
+      </div>
+    </div>
+    <div class="field"><label class="field-label">Base URL / Endpoint</label><div class="field-input-wrap"><i class="bi bi-cloud field-icon"></i><input type="text" id="cApiUrl" class="field-input" placeholder="https://api.example.com/v1"></div></div>
+  </div>
+  <!-- DB -->
+  <div id="fDb" class="hidden">
+    <div class="grid-2">
+      <div class="field"><label class="field-label">Host</label><div class="field-input-wrap"><i class="bi bi-hdd-network field-icon"></i><input type="text" id="cDbHost" class="field-input" placeholder="localhost / IP"></div></div>
+      <div class="field"><label class="field-label">Port</label><input type="text" id="cDbPort" class="field-input no-icon" placeholder="5432" value="5432"></div>
+    </div>
+    <div class="field"><label class="field-label">Baza nomi</label><div class="field-input-wrap"><i class="bi bi-database field-icon"></i><input type="text" id="cDbName" class="field-input" placeholder="mydb"></div></div>
+    <div class="field"><label class="field-label">Foydalanuvchi</label><div class="field-input-wrap"><i class="bi bi-person field-icon"></i><input type="text" id="cDbUser" class="field-input" placeholder="postgres"></div></div>
+    <div class="field"><label class="field-label">DB Paroli <span style="color:var(--rose)">*</span></label>
+      <div class="field-input-wrap"><i class="bi bi-lock field-icon"></i>
+        <input type="password" id="cDbPwd" class="field-input has-suffix" placeholder="Parol">
+        <button class="field-suffix" onclick="togglePwd('cDbPwd',this)"><i class="bi bi-eye"></i></button>
+      </div>
+    </div>
+  </div>
+  <!-- NOTE -->
+  <div id="fNote" class="hidden">
+    <div class="field"><label class="field-label">Mazmun <span style="color:var(--rose)">*</span></label><textarea id="cNoteVal" class="field-input no-icon" rows="4" placeholder="Maxfiy matn..."></textarea></div>
+  </div>
+  <div class="grid-2">
+    <div class="field"><label class="field-label">Kategoriya</label><div class="field-input-wrap"><i class="bi bi-folder field-icon"></i><input type="text" id="cCategory" class="field-input" placeholder="Ijtimoiy tarmoq, Ish..."></div></div>
+    <div class="field"><label class="field-label">Teglar</label><div class="field-input-wrap"><i class="bi bi-tags field-icon"></i><input type="text" id="cTags" class="field-input" placeholder="gmail, muhim, ish"></div></div>
+  </div>
+  <div class="sep"></div>
+  <div class="field">
+    <label class="field-label">🔐 Master parol <span style="color:var(--rose)">*</span></label>
+    <div class="field-input-wrap"><i class="bi bi-shield-lock field-icon"></i>
+      <input type="password" id="cMasterPwd" class="field-input has-suffix" placeholder="Shifrlash uchun master parol (min 6 belgi)">
+      <button class="field-suffix" onclick="togglePwd('cMasterPwd',this)"><i class="bi bi-eye"></i></button>
+    </div>
+    <div class="field-hint"><i class="bi bi-exclamation-triangle" style="color:var(--amber)"></i> Master parolni unutmang — tiklash mumkin emas!</div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary" onclick="closeCr()">Bekor</button>
+    <button class="btn btn-primary" id="crSubmitBtn" onclick="submitSecret()"><i class="bi bi-lock"></i> Shifrlash va Saqlash</button>
+  </div>
+</div>
+</div>
+
+<!-- VIEW SECRET -->
+<div class="modal-overlay" id="vsModal">
+<div class="modal-box">
+  <div class="modal-header">
+    <div class="modal-title" id="vsTitle"><i class="bi bi-eye" style="color:var(--accent)"></i> Sir ko'rish</div>
+    <button class="modal-close" onclick="closeVs()"><i class="bi bi-x"></i></button>
+  </div>
+  <div id="vsContent"></div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost btn-sm" onclick="closeVs()">Yopish</button>
+    <button class="btn btn-secondary btn-sm" onclick="editFromView()"><i class="bi bi-pencil"></i> Tahrirlash</button>
+    <button class="btn btn-danger btn-sm" onclick="delFromView()"><i class="bi bi-trash"></i> O'chirish</button>
+  </div>
+</div>
+</div>
+
+<!-- MASTER PWD -->
+<div class="modal-overlay modal-sm" id="mpModal">
+<div class="modal-box">
+  <div class="modal-header">
+    <div class="modal-title"><i class="bi bi-shield-lock" style="color:var(--accent)"></i> Master parol</div>
+    <button class="modal-close" onclick="closeMp()"><i class="bi bi-x"></i></button>
+  </div>
+  <p class="text-muted text-sm" id="mpDesc" style="margin-bottom:18px">Shifrlangan ma'lumotni ochish uchun master parolni kiriting</p>
+  <div class="field">
+    <div class="field-input-wrap">
+      <i class="bi bi-shield-lock field-icon"></i>
+      <input type="password" id="mpInput" class="field-input has-suffix" placeholder="Master parol">
+      <button class="field-suffix" onclick="togglePwd('mpInput',this)"><i class="bi bi-eye"></i></button>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary" onclick="closeMp()">Bekor</button>
+    <button class="btn btn-primary" onclick="confirmMp()"><i class="bi bi-unlock"></i> Ochish</button>
+  </div>
+</div>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div class="modal-overlay modal-sm" id="confirmModal">
+<div class="modal-box">
+  <div class="confirm-icon"><i class="bi bi-trash3" style="color:var(--rose)"></i></div>
+  <div class="confirm-title" id="confTitle">O'chirishni tasdiqlaysizmi?</div>
+  <div class="confirm-desc" id="confDesc">Bu amalni bekor qilib bo'lmaydi.</div>
+  <div class="field mt-4">
+    <label class="field-label">Master parol bilan tasdiqlang</label>
+    <div class="field-input-wrap">
+      <i class="bi bi-lock field-icon"></i>
+      <input type="password" id="confPwd" class="field-input has-suffix" placeholder="Master parol">
+      <button class="field-suffix" onclick="togglePwd('confPwd',this)"><i class="bi bi-eye"></i></button>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary" onclick="closeConfirm()">Bekor</button>
+    <button class="btn btn-danger" onclick="confirmDeleteAction()"><i class="bi bi-trash3"></i> O'chirish</button>
+  </div>
+</div>
+</div>
+
+<!-- FILE DECRYPT -->
+<div class="modal-overlay modal-sm" id="fdModal">
+<div class="modal-box">
+  <div class="modal-header">
+    <div class="modal-title"><i class="bi bi-unlock" style="color:var(--accent)"></i> Faylni ochish</div>
+    <button class="modal-close" onclick="closeFd()"><i class="bi bi-x"></i></button>
+  </div>
+  <p class="text-muted text-sm" style="margin-bottom:18px">Faylni deshifrlash uchun shifrlash parolini kiriting</p>
+  <div class="field"><div class="field-input-wrap"><i class="bi bi-key field-icon"></i>
+    <input type="password" id="fdPwd" class="field-input has-suffix" placeholder="Shifrlash paroli">
+    <button class="field-suffix" onclick="togglePwd('fdPwd',this)"><i class="bi bi-eye"></i></button>
+  </div></div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary" onclick="closeFd()">Bekor</button>
+    <button class="btn btn-primary" onclick="confirmFd()"><i class="bi bi-unlock"></i> Ochish</button>
+  </div>
+</div>
+</div>
+
+<!-- VIEW TEXT FILE -->
+<div class="modal-overlay" id="vfModal">
+<div class="modal-box" style="max-width:600px">
+  <div class="modal-header">
+    <div class="modal-title" id="vfTitle">📄 Fayl</div>
+    <button class="modal-close" onclick="document.getElementById('vfModal').classList.remove('show')"><i class="bi bi-x"></i></button>
+  </div>
+  <div id="vfContent" style="font-family:var(--font-mono);font-size:.8rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;max-height:380px;overflow-y:auto;white-space:pre-wrap;color:var(--text);line-height:1.7"></div>
+  <div class="modal-footer"><button class="btn btn-secondary" onclick="document.getElementById('vfModal').classList.remove('show')">Yopish</button></div>
+</div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastCont"></div>
+
+<script>
+// ═══════ CONFIG ═══════
+const API = '/api';
+let tok=null, cu=null, AS=[], AF=[];
+let mpCb=null, curSid=null, curFid=null, curFn='', curFt='';
+let editMode=false, editId=null, actFilter='all', favOnly=false, confCb=null;
+
+// ═══════ THEME ═══════
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('sc-theme', t); } catch(e) {}
+  const d = t === 'dark';
+  document.getElementById('tpDark').classList.toggle('active', d);
+  document.getElementById('tpLight').classList.toggle('active', !d);
+  const thd = document.getElementById('thDark'), thl = document.getElementById('thLight');
+  if(thd) { thd.style.borderColor = d ? 'var(--accent)' : 'transparent'; thl.style.borderColor = !d ? 'var(--accent)' : 'transparent'; }
+}
+function initTheme() {
+  let t = 'dark';
+  try { t = localStorage.getItem('sc-theme') || 'dark'; } catch(e) {}
+  setTheme(t);
+}
+initTheme();
+
+// ═══════ UTILS ═══════
+function togglePwd(id, btn) { const e=document.getElementById(id); e.type=e.type==='password'?'text':'password'; btn.innerHTML=`<i class="bi bi-eye${e.type==='text'?'-slash':''}"></i>`; }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtSz(b) { if(!b)return'0 B'; const k=1024,s=['B','KB','MB','GB'],i=Math.floor(Math.log(b)/Math.log(k)); return+(b/Math.pow(k,i)).toFixed(1)+' '+s[i]; }
+function fmtDt(iso) { return new Date(iso).toLocaleString('uz-UZ',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+function cpTxt(t) { navigator.clipboard.writeText(t).then(()=>toast('Nusxalandi!','success')).catch(()=>{ const x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); document.execCommand('copy'); document.body.removeChild(x); toast('Nusxalandi!','success'); }); }
+
+async function apiFetch(url, o={}) {
+  const h = { 'Content-Type':'application/json', ...o.headers };
+  if(tok) h['Authorization'] = 'Bearer ' + tok;
+  return fetch(API + url, { ...o, headers: h });
+}
+
+function toast(msg, type='info') {
+  const c = document.getElementById('toastCont');
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  const icons = { success:'check-circle-fill', error:'x-circle-fill', info:'info-circle-fill' };
+  t.innerHTML = `<i class="bi bi-${icons[type]||'info-circle-fill'}"></i>${msg}`;
+  c.appendChild(t);
+  setTimeout(() => { t.classList.add('toast-out'); setTimeout(() => t.remove(), 320); }, 3200);
+}
+
+// TYPE INFO
+const TI = {
+  password: { l:'Parol', i:'🔑', ic:'key-fill', bg:'rgba(99,102,241,0.12)', cl:'#818cf8', badge:'badge-password' },
+  api_key:  { l:'API Kalit', i:'⚡', ic:'code-slash', bg:'rgba(16,185,129,0.1)', cl:'#34d399', badge:'badge-api' },
+  database: { l:'DB Credentials', i:'🗄️', ic:'database-fill', bg:'rgba(245,158,11,0.1)', cl:'#fbbf24', badge:'badge-database' },
+  note:     { l:'Eslatma', i:'📝', ic:'file-text-fill', bg:'rgba(168,85,247,0.1)', cl:'#c084fc', badge:'badge-note' },
+  other:    { l:'Boshqa', i:'📦', ic:'box-fill', bg:'rgba(100,116,139,0.1)', cl:'#94a3b8', badge:'badge-note' }
+};
+
+// ═══════ MODAL HELPERS ═══════
+function showModal(id) { document.getElementById(id).classList.add('show'); }
+function hideModal(id) { document.getElementById(id).classList.remove('show'); }
+
+function toggleDropdown(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  document.addEventListener('click', function close(e) { if(!el.contains(e.target)) { el.classList.remove('open'); document.removeEventListener('click', close); } }, { once: true });
+}
+
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
+// ═══════ AUTH ═══════
+function showAuthTab(t) {
+  document.getElementById('loginForm').classList.toggle('hidden', t!=='login');
+  document.getElementById('regForm').classList.toggle('hidden', t!=='reg');
+  document.getElementById('tabLogin').classList.toggle('active', t==='login');
+  document.getElementById('tabReg').classList.toggle('active', t==='reg');
+}
+
+async function doLogin() {
+  const email=document.getElementById('lEmail').value.trim(), pwd=document.getElementById('lPwd').value;
+  const al=document.getElementById('loginAlert'); al.classList.add('hidden');
+  if(!email||!pwd) { al.className='alert alert-error'; al.innerHTML='<i class="bi bi-exclamation-circle"></i>Email va parolni kiriting'; al.classList.remove('hidden'); return; }
+  try {
+    const r=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pwd})});
+    const d=await r.json();
+    if(!r.ok) { al.className='alert alert-error'; al.innerHTML=`<i class="bi bi-exclamation-circle"></i>${d.error||'Xatolik'}`; al.classList.remove('hidden'); return; }
+    tok=d.access_token; cu=d.user; enterApp();
+  } catch(x) { al.className='alert alert-error'; al.innerHTML='<i class="bi bi-wifi-off"></i>Serverga ulanib bolmadi'; al.classList.remove('hidden'); }
+}
+
+async function doRegister() {
+  const n=document.getElementById('rName').value.trim(), e=document.getElementById('rEmail').value.trim();
+  const p=document.getElementById('rPwd').value, p2=document.getElementById('rPwd2').value;
+  const al=document.getElementById('regAlert'); al.classList.add('hidden');
+  if(p!==p2) { al.className='alert alert-error'; al.innerHTML='<i class="bi bi-exclamation-circle"></i>Parollar mos kelmadi'; al.classList.remove('hidden'); return; }
+  try {
+    const r=await fetch(API+'/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p,full_name:n})});
+    const d=await r.json();
+    if(!r.ok) { al.className='alert alert-error'; al.innerHTML=`<i class="bi bi-exclamation-circle"></i>${d.error||'Xatolik'}`; al.classList.remove('hidden'); return; }
+    al.className='alert alert-success'; al.innerHTML="<i class='bi bi-check-circle'></i>Muvaffaqiyatli ro'yxatdan o'tdingiz!"; al.classList.remove('hidden');
+    setTimeout(()=>showAuthTab('login'), 2000);
+  } catch(x) { al.className='alert alert-error'; al.innerHTML='<i class="bi bi-wifi-off"></i>Serverga ulanib bolmadi'; al.classList.remove('hidden'); }
+}
+
+function doLogout() { tok=null; cu=null; AS=[]; AF=[]; document.getElementById('appSection').classList.add('hidden'); document.getElementById('authSection').classList.remove('hidden'); }
+
+function enterApp() {
+  document.getElementById('authSection').classList.add('hidden');
+  document.getElementById('appSection').classList.remove('hidden');
+  if(cu) {
+    const init=(cu.full_name||cu.email).charAt(0).toUpperCase();
+    ['sbAv','topAv','stAvatar'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent=init; });
+    document.getElementById('sbNm').textContent=cu.full_name||'Foydalanuvchi';
+    document.getElementById('sbEm').textContent=cu.email;
+    document.getElementById('topNm').textContent=cu.full_name||cu.email;
+    document.getElementById('stName').textContent=cu.full_name||'Foydalanuvchi';
+    document.getElementById('stEmail').textContent=cu.email;
+    document.getElementById('stNameIn').value=cu.full_name||'';
+    document.getElementById('stEmailIn').value=cu.email;
+    document.getElementById('dbGreet').textContent=`Xush kelibsiz, ${cu.full_name||cu.email}! Barcha ma'lumotlaringiz himoyalangan.`;
+  }
+  showPage('db'); loadAll();
+}
+
+async function loadAll() { await loadSecrets(); await loadFiles(); updateDashboard(); }
+
+// ═══════ PAGES ═══════
+const PAGES = ['db','sec','pwd','api','dbs','fl','up','au','st'];
+function showPage(p) {
+  PAGES.forEach(x => {
+    document.getElementById('pg-'+x).classList.toggle('active', x===p);
+    document.getElementById('pg-'+x).classList.toggle('page', true);
+    const n=document.getElementById('ni-'+x); if(n) n.classList.toggle('active', x===p);
+  });
+  if(['sec','pwd','api','dbs'].includes(p)) renderByPage(p);
+  if(p==='fl') renderFiles(AF);
+  if(p==='au') loadAudit();
+  if(p==='db') updateDashboard();
+}
+
+function uTab(t) {
+  document.getElementById('uFileTab').classList.toggle('hidden', t!=='file');
+  document.getElementById('uTextTab').classList.toggle('hidden', t!=='text');
+  document.getElementById('utFile').classList.toggle('active', t==='file');
+  document.getElementById('utText').classList.toggle('active', t==='text');
+}
+
+// ═══════ SECRETS ═══════
+async function loadSecrets() {
+  const r=await apiFetch('/secrets'); if(!r) return;
+  const d=await r.json(); AS=d.secrets||[];
+  document.getElementById('nbSec').textContent=AS.length;
+}
+
+function renderSecretList(elId, list) {
+  const el=document.getElementById(elId);
+  if(!list.length) {
+    el.innerHTML=`<div class="empty-state"><div class="empty-icon">🔒</div><div class="empty-title">Hali hech narsa qo'shilmagan</div><div class="empty-sub">Yangi maxfiy ma'lumot qo'shish uchun "Yangi qo'shish" tugmasini bosing</div><button class="btn btn-primary" onclick="openCreate()"><i class="bi bi-plus-lg"></i> Yangi qo'shish</button></div>`;
+    return;
+  }
+  el.innerHTML=list.map(s=>{
+    const ti=TI[s.secret_type]||TI.other;
+    return `<div class="secret-row">
+      <div class="secret-icon" style="background:${ti.bg};color:${ti.cl}"><i class="bi bi-${ti.ic}"></i></div>
+      <div class="secret-info">
+        <div class="secret-title">${esc(s.title)} ${s.is_favorite?'<i class="bi bi-star-fill" style="color:var(--amber);font-size:.7rem"></i>':''}</div>
+        <div class="secret-meta">${s.category?esc(s.category)+' • ':''}<span class="badge ${ti.badge}" style="font-size:.65rem;padding:2px 7px">${ti.l}</span> • ${fmtDt(s.updated_at||s.created_at)}</div>
+      </div>
+      <div class="secret-actions">
+        <button class="btn btn-ghost btn-icon" title="Ko'rish" onclick="viewSecret(${s.id})"><i class="bi bi-eye"></i></button>
+        <button class="btn btn-ghost btn-icon" title="Tahrirlash" onclick="editSecret(${s.id})"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-ghost btn-icon" title="${s.is_favorite?'Sevimlilardan olib tashlash':'Sevimlilarga qo\'shish'}" onclick="toggleFav(${s.id})"><i class="bi bi-star${s.is_favorite?'-fill' :''}" style="${s.is_favorite?'color:var(--amber)':''}"></i></button>
+        <button class="btn btn-ghost btn-icon" title="O'chirish" onclick="openConfirmDelete(${s.id})" style="color:var(--rose)"><i class="bi bi-trash3"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderByPage(p) {
+  if(p==='sec') { filterSecs(); return; }
+  const map = { pwd:'pwdList', api:'apiList', dbs:'dbsList' };
+  const types = { pwd:'password', api:'api_key', dbs:'database' };
+  if(map[p]) renderSecretList(map[p], AS.filter(s=>s.secret_type===types[p]));
+}
+
+function filterSecs() {
+  const q=(document.getElementById('sQ')?.value||document.getElementById('globalSearch')?.value||'').toLowerCase();
+  let l=AS;
+  if(actFilter!=='all') l=l.filter(s=>s.secret_type===actFilter);
+  if(favOnly) l=l.filter(s=>s.is_favorite);
+  if(q) l=l.filter(s=>s.title.toLowerCase().includes(q)||(s.category||'').toLowerCase().includes(q)||(s.tags||'').toLowerCase().includes(q));
+  renderSecretList('secList', l);
+}
+
+function ftType(t) {
+  actFilter=t; favOnly=false;
+  ['all','password','api_key','database','note'].forEach(x=>{ const b=document.getElementById('fc-'+x); if(b) b.classList.toggle('active', x===t); });
+  document.getElementById('fc-fav')?.classList.remove('active');
+  filterSecs();
+}
+function ftFav() {
+  favOnly=!favOnly; actFilter='all';
+  document.getElementById('fc-fav')?.classList.toggle('active', favOnly);
+  ['all','password','api_key','database','note'].forEach(x=>{ const b=document.getElementById('fc-'+x); if(b) b.classList.remove('active'); });
+  filterSecs();
+}
+
+function onGlobalSearch() {
+  const curPage=PAGES.find(p=>document.getElementById('pg-'+p).classList.contains('active'));
+  if(curPage==='sec') filterSecs();
+}
+
+// CREATE
+function openCreate(t='password') {
+  editMode=false; editId=null; resetCrForm();
+  document.getElementById('cType').value=t; onTypeChange();
+  document.getElementById('crTitle').innerHTML=`<i class="bi bi-shield-plus" style="color:var(--accent)"></i> Yangi sir qo'shish`;
+  document.getElementById('crSubmitBtn').innerHTML='<i class="bi bi-lock"></i> Shifrlash va Saqlash';
+  showModal('crModal');
+  setTimeout(()=>document.getElementById('cTitle').focus(), 200);
+}
+function closeCr() { hideModal('crModal'); editMode=false; editId=null; }
+function resetCrForm() { ['cTitle','cUser','cVal','cUrl','cApiVal','cApiUrl','cDbHost','cDbPort','cDbName','cDbUser','cDbPwd','cNoteVal','cCategory','cTags','cMasterPwd'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; }); document.getElementById('cDbPort').value='5432'; document.getElementById('cPwdStr').style.display='none'; }
+function onTypeChange() {
+  const t=document.getElementById('cType').value;
+  document.getElementById('fPwd').classList.toggle('hidden', t!=='password');
+  document.getElementById('fApi').classList.toggle('hidden', t!=='api_key');
+  document.getElementById('fDb').classList.toggle('hidden', t!=='database');
+  document.getElementById('fNote').classList.toggle('hidden', !['note','other'].includes(t));
+}
+
+// STRENGTH CHECKER
+function checkStrength(v, barPfx, txtId) {
+  const stEl=document.getElementById('cPwdStr')||document.getElementById('regPwdStr');
+  if(stEl) stEl.style.display=v?'block':'none';
+  if(!v) return;
+  let s=0; if(v.length>=8)s++; if(v.length>=12)s++; if(/[A-Z]/.test(v))s++; if(/[0-9]/.test(v))s++; if(/[^a-zA-Z0-9]/.test(v))s++;
+  const colors=['','#ef4444','#f97316','#eab308','#22c55e','#10b981'];
+  const labels=['','Juda zaif','Zaif',"O'rtacha",'Kuchli','Juda kuchli'];
+  const pfx=barPfx||'cStrBar'; const tId=txtId||'cStrTxt';
+  [1,2,3,4].forEach(i=>{ const b=document.getElementById(pfx.replace('Bar','Bar'+i))||document.getElementById(`${pfx}${i}`)||document.getElementById(`ps${i}`); if(b){ b.style.background=i<=s?colors[s]:'var(--border)'; } });
+  const t=document.getElementById(tId||'cStrTxt')||document.getElementById('psText'); if(t){ t.textContent=labels[s]||''; t.style.color=colors[s]; }
+}
+
+async function genPwd() { const r=await apiFetch('/secrets/generate-password?length=16'); if(r&&r.ok){ const d=await r.json(); document.getElementById('cVal').value=d.password; checkStrength(d.password,'cStrBar','cStrTxt'); } }
+async function genApi() { const r=await apiFetch('/secrets/generate-apikey'); if(r&&r.ok){ const d=await r.json(); document.getElementById('cApiVal').value=d.api_key; } }
+
+async function submitSecret() {
+  const ty=document.getElementById('cType').value, ti=document.getElementById('cTitle').value.trim();
+  const mp=document.getElementById('cMasterPwd').value;
+  const ca=document.getElementById('cCategory').value.trim(), tg=document.getElementById('cTags').value.trim();
+  if(!ti) { toast('Nom kiriting','error'); return; }
+  if(mp.length<6) { toast('Master parol kamida 6 belgi bolishi kerak','error'); return; }
+  let val='', meta={};
+  if(ty==='password'){ val=document.getElementById('cVal').value; meta={username:document.getElementById('cUser').value,url:document.getElementById('cUrl').value}; }
+  else if(ty==='api_key'){ val=document.getElementById('cApiVal').value; meta={url:document.getElementById('cApiUrl').value}; }
+  else if(ty==='database'){ val=document.getElementById('cDbPwd').value; meta={host:document.getElementById('cDbHost').value,port:document.getElementById('cDbPort').value,dbname:document.getElementById('cDbName').value,username:document.getElementById('cDbUser').value}; }
+  else { val=document.getElementById('cNoteVal').value; }
+  if(!val) { toast('Qiymat kiriting','error'); return; }
+  const body={title:ti,secret_type:ty,value:val,meta:JSON.stringify(meta),category:ca,tags:tg,master_password:mp};
+  const btn=document.getElementById('crSubmitBtn'); btn.disabled=true; btn.innerHTML='<i class="bi bi-hourglass-split"></i> Saqlanmoqda...';
+  try {
+    let r;
+    if(editMode&&editId) r=await apiFetch(`/secrets/${editId}`,{method:'PUT',body:JSON.stringify(body)});
+    else r=await apiFetch('/secrets',{method:'POST',body:JSON.stringify(body)});
+    const d=await r.json();
+    if(!r.ok){ toast(d.error||'Xatolik','error'); return; }
+    toast(editMode?'Muvaffaqiyatli yangilandi! ✅':'Muvaffaqiyatli shifrlandi va saqlandi! 🔒','success');
+    closeCr(); await loadSecrets(); renderByPage(getCurPage()); updateDashboard();
+  } catch(x){ toast('Server xatosi','error'); }
+  finally { btn.disabled=false; btn.innerHTML=editMode?'<i class="bi bi-check-lg"></i> Yangilash':'<i class="bi bi-lock"></i> Shifrlash va Saqlash'; }
+}
+
+function getCurPage() { return PAGES.find(p=>document.getElementById('pg-'+p).classList.contains('active'))||'db'; }
+
+// VIEW
+function viewSecret(id) {
+  curSid=id; const s=AS.find(x=>x.id===id); if(!s) return;
+  document.getElementById('mpDesc').textContent=`"${s.title}" ni ko'rish uchun master parolni kiriting`;
+  mpCb=(p)=>doViewSecret(id,p);
+  document.getElementById('mpInput').value='';
+  showModal('mpModal');
+  setTimeout(()=>document.getElementById('mpInput').focus(), 200);
+}
+
+async function doViewSecret(id, pwd) {
+  const r=await apiFetch(`/secrets/${id}?master_password=${encodeURIComponent(pwd)}`);
+  if(!r||!r.ok){ const d=await r.json(); toast(d.error||'Notogri parol','error'); return; }
+  const d=await r.json(); curSid=id;
+  let meta={}; try{ meta=JSON.parse(d.meta||'{}'); }catch(e){ if(d.meta) meta={extra:d.meta}; }
+  const ti=TI[d.secret_type]||TI.other;
+  document.getElementById('vsTitle').innerHTML=`<span style="font-size:1.2rem">${ti.i}</span> ${d.title}`;
+  let h=`<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap"><span class="badge ${ti.badge}">${ti.l}</span>${d.category?`<span class="badge" style="background:var(--surface2);color:var(--text2)">${esc(d.category)}</span>`:''}</div>`;
+
+  function mkRow(lbl, v, copy=false) {
+    const safe=esc(v);
+    return `<div style="margin-bottom:12px"><div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:5px">${lbl}</div><div class="value-display">${safe}${copy?`<button class="copy-btn" onclick="cpTxt('${safe}')">Nusxa</button>`:''}</div></div>`;
+  }
+
+  if(d.secret_type==='password') {
+    if(meta.username) h+=mkRow('👤 Foydalanuvchi / Email', meta.username, true);
+    h+=mkRow('🔑 Parol', d.value, true);
+    if(meta.url) h+=`<div style="margin-bottom:12px"><div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:5px">🌐 URL</div><a href="${esc(meta.url)}" target="_blank" style="color:var(--accent);font-size:.88rem">${esc(meta.url)}</a></div>`;
+  } else if(d.secret_type==='api_key') {
+    h+=mkRow('⚡ API Kalit', d.value, true);
+    if(meta.url) h+=mkRow('🌐 Base URL', meta.url, true);
+  } else if(d.secret_type==='database') {
+    if(meta.host) h+=mkRow('🖥️ Host : Port', `${meta.host}:${meta.port||5432}`, true);
+    if(meta.dbname) h+=`<div style="margin-bottom:12px"><div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:5px">🗄️ Baza nomi</div><code style="font-family:var(--font-mono);font-size:.83rem">${esc(meta.dbname)}</code></div>`;
+    if(meta.username) h+=`<div style="margin-bottom:12px"><div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:5px">👤 Foydalanuvchi</div><code style="font-family:var(--font-mono);font-size:.83rem">${esc(meta.username)}</code></div>`;
+    h+=mkRow('🔑 DB Paroli', d.value, true);
+    if(meta.host&&meta.dbname&&meta.username) {
+      const cs=`postgresql://${meta.username}:${d.value}@${meta.host}:${meta.port||5432}/${meta.dbname}`;
+      h+=`<div style="margin-bottom:12px"><div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:5px">🔗 Connection String</div><div class="conn-string">${esc(cs)}<button class="copy-btn" style="position:static;margin-left:8px;background:var(--surface3);color:var(--text2);padding:2px 8px;border-radius:5px;border:none;cursor:pointer;font-size:.72rem" onclick="cpTxt('${esc(cs)}')">Nusxa</button></div></div>`;
+    }
+  } else { h+=mkRow('📝 Qiymat', d.value, true); }
+
+  if(d.tags) h+=`<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:12px">${d.tags.split(',').map(t=>`<span class="badge" style="background:var(--surface2);color:var(--text3)">#${esc(t.trim())}</span>`).join('')}</div>`;
+  h+=`<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:.73rem;color:var(--text3)">Yaratilgan: ${fmtDt(d.created_at)} | Yangilangan: ${fmtDt(d.updated_at||d.created_at)}</div>`;
+  document.getElementById('vsContent').innerHTML=h;
+  showModal('vsModal');
+}
+
+function closeVs() { hideModal('vsModal'); }
+function editFromView() { closeVs(); if(curSid) editSecret(curSid); }
+function delFromView() { closeVs(); if(curSid) openConfirmDelete(curSid); }
+
+// EDIT
+function editSecret(id) {
+  curSid=id; const s=AS.find(x=>x.id===id); if(!s) return;
+  document.getElementById('mpDesc').textContent=`"${s.title}" ni tahrirlash uchun master parolni kiriting`;
+  mpCb=(p)=>doEditSecret(id,p);
+  document.getElementById('mpInput').value='';
+  showModal('mpModal');
+}
+async function doEditSecret(id, pwd) {
+  const r=await apiFetch(`/secrets/${id}?master_password=${encodeURIComponent(pwd)}`);
+  if(!r||!r.ok){ const d=await r.json(); toast(d.error||'Notogri parol','error'); return; }
+  const d=await r.json(); let meta={}; try{meta=JSON.parse(d.meta||'{}')}catch(e){}
+  editMode=true; editId=id; resetCrForm();
+  document.getElementById('cType').value=d.secret_type; onTypeChange();
+  document.getElementById('cTitle').value=d.title;
+  document.getElementById('cCategory').value=d.category||'';
+  document.getElementById('cTags').value=d.tags||'';
+  document.getElementById('cMasterPwd').value=pwd;
+  if(d.secret_type==='password'){ document.getElementById('cVal').value=d.value; document.getElementById('cUser').value=meta.username||''; document.getElementById('cUrl').value=meta.url||''; }
+  else if(d.secret_type==='api_key'){ document.getElementById('cApiVal').value=d.value; document.getElementById('cApiUrl').value=meta.url||''; }
+  else if(d.secret_type==='database'){ document.getElementById('cDbPwd').value=d.value; document.getElementById('cDbHost').value=meta.host||''; document.getElementById('cDbPort').value=meta.port||'5432'; document.getElementById('cDbName').value=meta.dbname||''; document.getElementById('cDbUser').value=meta.username||''; }
+  else { document.getElementById('cNoteVal').value=d.value; }
+  document.getElementById('crTitle').innerHTML=`<i class="bi bi-pencil-square" style="color:var(--accent)"></i> Tahrirlash`;
+  document.getElementById('crSubmitBtn').innerHTML='<i class="bi bi-check-lg"></i> Yangilash';
+  showModal('crModal');
+}
+
+// DELETE
+function openConfirmDelete(id) {
+  curSid=id; const s=AS.find(x=>x.id===id); if(!s) return;
+  document.getElementById('confTitle').textContent=`"${s.title}" ni o'chirishni tasdiqlaysizmi?`;
+  document.getElementById('confDesc').textContent="Bu amalni ortga qaytarib bo'lmaydi. Ma'lumot butunlay o'chiriladi.";
+  document.getElementById('confPwd').value='';
+  confCb=()=>doDelete(id);
+  showModal('confirmModal');
+  setTimeout(()=>document.getElementById('confPwd').focus(), 200);
+}
+function closeConfirm() { hideModal('confirmModal'); confCb=null; }
+async function confirmDeleteAction() {
+  const pwd=document.getElementById('confPwd').value;
+  if(pwd.length<1){ toast('Master parol kiriting','error'); return; }
+  closeConfirm();
+  if(confCb) confCb(pwd);
+}
+async function doDelete(id, pwd) {
+  // pwd comes from confPwd
+  const p=document.getElementById('confPwd').value||pwd;
+  const r=await apiFetch(`/secrets/${id}`,{method:'DELETE',body:JSON.stringify({master_password:p})});
+  const d=await r.json();
+  if(!r.ok){ toast(d.error||'Xatolik','error'); return; }
+  toast("O'chirildi! 🗑️",'success'); await loadSecrets(); renderByPage(getCurPage()); updateDashboard();
+}
+
+// Tweak deleteAction to pass pwd
+(function(){
+  const orig = confirmDeleteAction;
+  window.confirmDeleteAction = async function() {
+    const pwd=document.getElementById('confPwd').value;
+    if(!pwd){ toast('Master parol kiriting','error'); return; }
+    const sid=curSid; closeConfirm();
+    const r=await apiFetch(`/secrets/${sid}`,{method:'DELETE',body:JSON.stringify({master_password:pwd})});
+    const d=await r.json();
+    if(!r.ok){ toast(d.error||'Xatolik','error'); return; }
+    toast("O'chirildi! 🗑️",'success'); await loadSecrets(); renderByPage(getCurPage()); updateDashboard();
+  };
+})();
+
+async function toggleFav(id) {
+  const r=await apiFetch(`/secrets/${id}/favorite`,{method:'POST'});
+  if(r&&r.ok){ await loadSecrets(); renderByPage(getCurPage()); }
+}
+
+// MASTER PWD MODAL
+function closeMp() { hideModal('mpModal'); mpCb=null; }
+function confirmMp() { const p=document.getElementById('mpInput').value; if(!p){ toast('Parol kiriting','error'); return; } closeMp(); if(mpCb) mpCb(p); }
+
+// ═══════ FILES ═══════
+async function loadFiles() { const r=await apiFetch('/files'); if(!r) return; const d=await r.json(); AF=d.files||[]; }
+function getFI(t){ if(!t)return{i:'📄',bg:'rgba(59,130,246,0.1)',cl:'#60a5fa'}; if(t.includes('image'))return{i:'🖼️',bg:'rgba(236,72,153,0.1)',cl:'#f472b6'}; if(t.includes('pdf'))return{i:'📕',bg:'rgba(239,68,68,0.1)',cl:'#f87171'}; if(t.includes('text'))return{i:'📝',bg:'rgba(16,185,129,0.1)',cl:'#34d399'}; if(t.includes('excel')||t.includes('sheet'))return{i:'📊',bg:'rgba(16,185,129,0.1)',cl:'#34d399'}; if(t.includes('word'))return{i:'📘',bg:'rgba(59,130,246,0.1)',cl:'#60a5fa'}; return{i:'📄',bg:'rgba(100,116,139,0.1)',cl:'#94a3b8'}; }
+
+function renderFiles(fl) {
+  const el=document.getElementById('flList');
+  if(!fl.length){ el.innerHTML=`<div class="empty-state"><div class="empty-icon">📁</div><div class="empty-title">Hali fayl yuklanmagan</div><div class="empty-sub">Maxfiy fayllaringizni shifrlash uchun yuklang</div><button class="btn btn-primary" onclick="showPage('up')"><i class="bi bi-cloud-upload"></i> Fayl yuklash</button></div>`; return; }
+  el.innerHTML=fl.map(f=>{ const fi=getFI(f.file_type); return `<div class="secret-row">
+    <div class="secret-icon" style="background:${fi.bg};color:${fi.cl}">${fi.i}</div>
+    <div class="secret-info"><div class="secret-title">${esc(f.original_filename)}</div><div class="secret-meta">${fmtSz(f.file_size)} • ${fmtDt(f.created_at)}${f.description?' • '+esc(f.description):''}</div></div>
+    <span class="badge badge-api" style="margin-right:8px">🔒 AES-256</span>
+    <div class="secret-actions" style="opacity:1">
+      <button class="btn btn-ghost btn-icon" title="Shifrlangan ko'rish" onclick="viewEnc(${f.id},'${esc(f.original_filename)}')"><i class="bi bi-eye"></i></button>
+      <button class="btn btn-ghost btn-icon" title="Deshifrlash" onclick="openFd(${f.id},'${esc(f.original_filename)}','${f.file_type}')"><i class="bi bi-unlock"></i></button>
+      <button class="btn btn-ghost btn-icon" title="O'chirish" style="color:var(--rose)" onclick="delFile(${f.id})"><i class="bi bi-trash3"></i></button>
+    </div>
+  </div>`; }).join('');
+}
+function filterFiles() { const q=document.getElementById('fileSearch').value.toLowerCase(); renderFiles(AF.filter(f=>f.original_filename.toLowerCase().includes(q))); }
+function onFileSelect(inp) { const f=inp.files[0]; if(!f) return; document.getElementById('fpName').textContent=f.name; document.getElementById('fpSize').textContent=fmtSz(f.size); document.getElementById('filePreview').classList.remove('hidden'); }
+async function uploadFile() {
+  const inp=document.getElementById('fileInput'), pwd=document.getElementById('upPwd').value, desc=document.getElementById('upDesc').value;
+  if(!inp.files[0]){ toast('Fayl tanlanmadi','error'); return; }
+  if(pwd.length<6){ toast('Shifrlash paroli kamida 6 belgi','error'); return; }
+  const fd=new FormData(); fd.append('file',inp.files[0]); fd.append('encryption_password',pwd); fd.append('description',desc);
+  document.getElementById('upProgress').classList.remove('hidden');
+  try { const h={}; if(tok) h['Authorization']='Bearer '+tok; const r=await fetch(API+'/files/upload',{method:'POST',body:fd,headers:h}); const d=await r.json();
+    if(!r.ok) toast(d.error||'Xatolik','error');
+    else { toast('Shifrlandi va yuklandi! 🔒','success'); inp.value=''; document.getElementById('filePreview').classList.add('hidden'); document.getElementById('upPwd').value=''; await loadFiles(); showPage('fl'); }
+  } catch(x){ toast('Server xatosi','error'); } finally { document.getElementById('upProgress').classList.add('hidden'); }
+}
+async function uploadText() {
+  const c=document.getElementById('upTxtContent').value.trim(), pwd=document.getElementById('upTxtPwd').value, n=document.getElementById('upTxtName').value||'matn.txt';
+  if(!c){ toast('Matn kiriting','error'); return; } if(pwd.length<6){ toast('Paroli kamida 6 belgi','error'); return; }
+  const fd=new FormData(); fd.append('text_content',c); fd.append('filename',n); fd.append('encryption_password',pwd);
+  try { const h={}; if(tok) h['Authorization']='Bearer '+tok; const r=await fetch(API+'/files/upload',{method:'POST',body:fd,headers:h}); const d=await r.json();
+    if(!r.ok) toast(d.error||'Xatolik','error');
+    else { toast('Shifrlandi va saqlandi! 🔒','success'); document.getElementById('upTxtContent').value=''; document.getElementById('upTxtPwd').value=''; await loadFiles(); showPage('fl'); }
+  } catch(x){ toast('Server xatosi','error'); }
+}
+function openFd(id,n,t){ curFid=id; curFn=n; curFt=t; document.getElementById('fdPwd').value=''; showModal('fdModal'); setTimeout(()=>document.getElementById('fdPwd').focus(),200); }
+function closeFd(){ hideModal('fdModal'); }
+async function confirmFd(){
+  const pwd=document.getElementById('fdPwd').value; if(!pwd){ toast('Parol kiriting','error'); return; }
+  const id=curFid, nm=curFn; closeFd();
+  try { const r=await fetch(`${API}/files/${id}?password=${encodeURIComponent(pwd)}`,{headers:{'Authorization':'Bearer '+tok}});
+    if(!r.ok){ const d=await r.json(); toast(d.error||'Notogri parol','error'); return; }
+    const ct=r.headers.get('Content-Type')||'';
+    if(ct.includes('application/json')){ const d=await r.json(); if(d.type==='text'){ document.getElementById('vfTitle').textContent='📄 '+d.filename; document.getElementById('vfContent').textContent=d.content; showModal('vfModal'); toast('Deshifrlandi! 🔓','success'); return; } }
+    const blob=await r.blob(); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=nm; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); toast('Deshifrlandi va yuklab olindi! 🔓','success');
+  } catch(x){ toast('Server xatosi','error'); }
+}
+async function viewEnc(fid,fn){
+  const r=await apiFetch(`/files/${fid}/encrypted`); if(!r||!r.ok){ toast('Xatolik','error'); return; }
+  const d=await r.json();
+  document.getElementById('vfTitle').textContent='🔒 Shifrlangan: '+fn;
+  document.getElementById('vfContent').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:.78rem;margin-bottom:12px"><tr><td style="padding:4px 0;color:var(--text3);width:130px;font-weight:600">Algoritm</td><td style="font-family:var(--font-mono);color:var(--accent3)">AES-256-CBC</td></tr><tr><td style="padding:4px 0;color:var(--text3);font-weight:600">Kalit hosil</td><td style="font-family:var(--font-mono);color:var(--accent3)">PBKDF2-HMAC-SHA256 (100K)</td></tr><tr><td style="padding:4px 0;color:var(--text3);font-weight:600">Hajm</td><td style="font-family:var(--font-mono)">${d.encrypted_size} bayt</td></tr><tr><td style="padding:4px 0;color:var(--text3);font-weight:600">IV (hex)</td><td style="font-family:var(--font-mono);color:#60a5fa;font-size:.72rem">${d.iv}</td></tr><tr><td style="padding:4px 0;color:var(--text3);font-weight:600">Salt (hex)</td><td style="font-family:var(--font-mono);color:#34d399;font-size:.72rem">${d.salt}</td></tr></table><div style="font-size:.72rem;color:var(--text3);margin-bottom:6px;font-weight:600">AES Ciphertext (Base64):</div><div class="value-cipher">${d.encrypted_b64}</div>`;
+  showModal('vfModal');
+}
+async function delFile(id){ if(!confirm("Faylni o'chirishni tasdiqlaysizmi?")) return; const r=await apiFetch(`/files/${id}`,{method:'DELETE'}); if(r&&r.ok){ toast("O'chirildi",'success'); await loadFiles(); renderFiles(AF); } else toast('Xatolik','error'); }
+
+// ═══════ AUDIT ═══════
+async function loadAudit(){
+  const r=await apiFetch('/audit/logs'); if(!r) return; const d=await r.json();
+  const el=document.getElementById('auList');
+  const ic={'SECRET_CREATED':'🆕','SECRET_VIEWED':'👁','SECRET_UPDATED':'✏️','SECRET_DELETED':'🗑️','LOGIN':'✅','LOGIN_FAILED':'❌','LOGOUT':'👋','FILE_UPLOADED':'📤','FILE_ACCESSED':'📂','FILE_DELETED':'🗑️','REGISTER':'🆕','DECRYPT_FAILED':'⚠️'};
+  if(!d.logs?.length){ el.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">Audit log bo\'sh</div><div class="empty-sub">Amallar bajarilgach bu yerda ko\'rsatiladi</div></div>'; return; }
+  el.innerHTML=d.logs.map(l=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);margin-bottom:4px;background:${l.success?'var(--surface2)':'rgba(244,63,94,0.06)'};transition:var(--transition)"><span style="font-size:1.05rem;width:20px;text-align:center">${ic[l.action]||'📋'}</span><div style="flex:1"><div style="font-weight:600;font-size:.86rem">${l.action.replace(/_/g,' ')}</div><div style="color:var(--text3);font-size:.73rem">${fmtDt(l.timestamp)} • IP: ${l.ip_address||'N/A'}${l.error_message?' • '+l.error_message:''}</div></div><span class="badge" style="background:${l.success?'rgba(16,185,129,0.1)':'rgba(244,63,94,0.1)'};color:${l.success?'var(--green)':'var(--rose)'}${l.success?';border:1px solid rgba(16,185,129,0.2)':';border:1px solid rgba(244,63,94,0.2)'}">${l.success?'OK':'Xato'}</span></div>`).join('');
+}
+
+// ═══════ DASHBOARD ═══════
+function updateDashboard(){
+  const st={password:0,api_key:0,database:0};
+  AS.forEach(s=>{ if(st[s.secret_type]!==undefined) st[s.secret_type]++; });
+  document.getElementById('dsPwd').textContent=st.password;
+  document.getElementById('dsApi').textContent=st.api_key;
+  document.getElementById('dsDb').textContent=st.database;
+  document.getElementById('dsFl').textContent=AF.length;
+  const rc=[...AS].sort((a,b)=>new Date(b.updated_at||b.created_at)-new Date(a.updated_at||a.created_at)).slice(0,5);
+  const el=document.getElementById('dbRecent');
+  if(!rc.length){ el.innerHTML='<div class="empty-state" style="padding:24px"><div class="empty-icon" style="width:48px;height:48px;font-size:22px">🔒</div><div class="empty-title" style="font-size:.9rem">Hali hech narsa qo\'shilmagan</div></div>'; return; }
+  el.innerHTML=rc.map(s=>{ const ti=TI[s.secret_type]||TI.other; return `<div class="secret-row"><div class="secret-icon" style="background:${ti.bg};color:${ti.cl}"><i class="bi bi-${ti.ic}"></i></div><div class="secret-info"><div class="secret-title">${esc(s.title)}</div><div class="secret-meta"><span class="badge ${ti.badge}" style="font-size:.65rem;padding:2px 7px">${ti.l}</span> • ${fmtDt(s.updated_at||s.created_at)}</div></div></div>`; }).join('');
+}
+
+function saveProfile() { toast('Profil saqlandi!','success'); }
+function showNotifPanel() { toast('Bildirishnomalar yo\'q','info'); }
+
+// KEYBOARD SHORTCUTS
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){ e.preventDefault(); document.getElementById('globalSearch')?.focus(); }
+  if(e.key==='Escape'){ ['crModal','vsModal','mpModal','confirmModal','fdModal','vfModal'].forEach(hideModal); }
+});
+
+// DRAG DROP
+document.addEventListener('DOMContentLoaded', ()=>{
+  const dz=document.getElementById('dropZone');
+  if(dz){
+    dz.addEventListener('dragover',e=>{ e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+    dz.addEventListener('drop',e=>{ e.preventDefault(); dz.classList.remove('drag'); const f=e.dataTransfer.files[0]; if(f){ document.getElementById('fileInput').files=e.dataTransfer.files; onFileSelect(document.getElementById('fileInput')); } });
+  }
+  // Enter key in forms
+  document.getElementById('lPwd')?.addEventListener('keypress',e=>{ if(e.key==='Enter') doLogin(); });
+  document.getElementById('mpInput')?.addEventListener('keypress',e=>{ if(e.key==='Enter') confirmMp(); });
+  document.getElementById('fdPwd')?.addEventListener('keypress',e=>{ if(e.key==='Enter') confirmFd(); });
+  document.getElementById('confPwd')?.addEventListener('keypress',e=>{ if(e.key==='Enter') confirmDeleteAction(); });
+  // Mobile menu
+  if(window.innerWidth<=768) { const mb=document.getElementById('menuBtn'); if(mb) mb.style.display='flex'; }
+  // Theme cards sync
+  const t=document.documentElement.getAttribute('data-theme');
+  const thd=document.getElementById('thDark'), thl=document.getElementById('thLight');
+  if(thd&&thl){ thd.style.borderColor=t==='dark'?'var(--accent)':'transparent'; thl.style.borderColor=t==='light'?'var(--accent)':'transparent'; }
+});
+</script>
+</body>
+</html>
